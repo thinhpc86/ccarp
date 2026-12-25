@@ -6,16 +6,16 @@
   <meta name="description" content="All 70 CCAR-P practice questions with choices, correct answers, and explanations.">
   <title>CCAR-P Practice Questions — 70 Questions with Answers</title>
   <style>
-    :root { color-scheme: dark; --bg: #0b1020; --panel: #121a2d; --line: #29344b; --text: #e8edf7; --muted: #a6b1c5; --accent: #8b9cff; }
+    :root { color-scheme: light; --bg: #fff; --panel: #fff; --line: #d9dee7; --text: #171923; --muted: #596273; --accent: #5144a3; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, Segoe UI, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 "Be Vietnam Pro", "Noto Sans", "Segoe UI", Arial, system-ui, sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; }
     header, main { width: min(100% - 2rem, 980px); margin-inline: auto; }
     header { padding: 3rem 0 1.5rem; }
     h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
     header p, .source, .meta { color: var(--muted); }
     a { color: var(--accent); }
     .source { margin-top: 1rem; font-size: .95rem; }
-    .toolbar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(190px, .55fr) auto; gap: .75rem; padding: .8rem 0; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }
+    .toolbar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(190px, .55fr) auto; gap: .75rem; padding: .8rem 0; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); }
     input, select, button { min-height: 44px; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); color: var(--text); padding: .6rem .8rem; font: inherit; }
     button { cursor: pointer; }
     button:hover, input:focus, select:focus { border-color: var(--accent); outline: 2px solid transparent; }
@@ -25,18 +25,21 @@
     .question-card h3 { margin: 0 0 .75rem; color: var(--accent); font: 700 .9rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .04em; }
     .question-card p { margin: .6rem 0; }
     .question-card p:first-of-type { color: var(--muted); font-size: .9rem; }
-    .question-card ul { display: grid; gap: .55rem; padding-left: 1.4rem; color: var(--muted); }
+    .question-card ul { display: grid; gap: .55rem; padding-left: 1.4rem; color: var(--text); }
     .question-card strong { color: var(--text); }
     details { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
     summary { color: var(--accent); font-weight: 650; cursor: pointer; }
-    details p { border-left: 3px solid var(--accent); padding: .7rem .9rem; background: #8b9cff12; border-radius: 0 .5rem .5rem 0; }
+    details p { border-left: 3px solid var(--accent); padding: .7rem .9rem; background: #f5f6fa; border-radius: 0 .5rem .5rem 0; }
+    .translation-block { margin-top: 1.25rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+    .translation-block h4 { margin: .85rem 0 .35rem; color: var(--accent); }
+    .translation-block p, .translation-block li { line-height: 1.75; }
     @media (max-width: 650px) { .toolbar { position: static; grid-template-columns: 1fr; } #count { order: -1; } .question-card { padding: 1rem; } }
   </style>
 </head>
 <body>
   <header>
     <h1>CCAR-P Practice Questions</h1>
-    <p>All 70 practice questions, with answer choices, correct answers, and explanations. Expand an answer after attempting each question.</p>
+    <p>All 70 practice questions and answer choices remain in English. Expand an answer to see Vietnamese translations and an explanation of every option.</p>
     <p class="source">Source: <a href="https://szymonpaluch.com/blog/posts/claude-certified-architect-professional-practice-questions" rel="noopener noreferrer">Claude Certified Architect Professional Questions — Szymon Paluch</a></p>
   </header>
   <main>
@@ -149,6 +152,1100 @@
       for (const card of cards) if (!card.hidden) card.querySelector('details').open = expand;
       event.currentTarget.textContent = expand ? 'Hide all answers' : 'Show all answers';
     });
+  </script>
+  <script>
+    const vietnameseExplanations = {
+      1: {
+        question: "Một công ty bảo hiểm sàng lọc khoảng 60.000 bản ghi cuộc gọi bán hàng mỗi ngày để tìm dấu hiệu bán sai. Cuộc gọi kết thúc trước 20:00, nhóm tuân thủ xử lý danh sách bị gắn cờ từ 09:00 sáng hôm sau. Cơ quan quản lý yêu cầu recall tối thiểu 90%. Trên 1.000 cuộc gọi đã gán nhãn, model nhanh đạt recall 81%, model lớn đạt 94% nhưng giá mỗi token cao gấp khoảng bốn lần. Thiết kế hiện gọi đồng bộ model nhanh để giảm độ trễ. Kiến trúc sư nên đề xuất cấu hình nào?",
+        options: [
+          "Chạy model lớn qua Message Batches API với giá bằng một nửa sau 20:00 vì độ trễ từng lệnh không quan trọng trước 09:00; các trường hợp còn lại chạy đồng bộ lúc 07:00.",
+          "Giữ model nhanh như hiện tại vì thông lượng qua đêm phụ thuộc độ trễ từng lệnh thấp; sau khi triển khai thì tăng recall bằng cách thêm ví dụ few-shot vào prompt.",
+          "Gọi model nhanh cho mọi cuộc gọi rồi chỉ gọi model lớn với những cuộc gọi model nhanh gắn cờ, để model đắt tiền xử lý một phần nhỏ lưu lượng.",
+          "Gọi đồng bộ model lớn và bật streaming để verdict bắt đầu về sớm hơn, giúp lượt chạy qua đêm hoàn tất trước ca sáng."
+        ],
+        reasons: [
+          "Đúng: thời hạn là 09:00 hôm sau, không phải độ trễ từng lệnh. Batch chạy qua đêm cho độ chính xác cao hơn và rẻ hơn; lượt đồng bộ lúc 07:00 bảo vệ deadline nếu batch chưa xong.",
+          "Sai: recall 81% thấp hơn ngưỡng 90%; hy vọng prompt sẽ cải thiện sau khi phát hành không đáp ứng yêu cầu.",
+          "Sai: các trường hợp model nhanh bỏ sót không bao giờ tới model lớn, nên recall toàn pipeline không thể vượt recall 81% của model nhanh.",
+          "Sai: vẫn trả giá đầy đủ; streaming chỉ cải thiện cảm nhận tốc độ khi người dùng đọc, không giúp pipeline chạy qua đêm."
+        ]
+      },
+      2: {
+        question: "80 kỹ sư backend của một công ty gọi xe dùng Claude Code trên macOS và Linux. Thư mục db/migrations/ chứa cả migration đang chờ và migration đã áp dụng. Claude được phép tạo migration mới mà không cần hỏi, nhưng migration đã áp dụng không được sửa. Hook PreToolUse trên Edit|Write tra cứu ledger migration; nếu file đã áp dụng thì in thông báo ra stderr và thoát mã 1. Tuần trước Claude vẫn sửa một migration đã áp dụng vì mã thoát 1 là lỗi không chặn. Nhóm nên thay đổi điều gì?",
+        options: [
+          "Cho script thoát mã 2 khi phát hiện migration đã áp dụng, giữ thông báo ở stderr để Claude Code chặn lệnh và gửi lý do cho Claude.",
+          "Thêm deny rule Edit(db/migrations/**) vào project settings để Claude Code từ chối mọi thay đổi trong thư mục.",
+          "Chuyển hook sang managed settings để kỹ sư không thể sửa hoặc tắt hook cục bộ.",
+          "Đăng ký cùng script làm PostToolUse để báo cho Claude ngay sau khi migration đã bị sửa."
+        ],
+        reasons: [
+          "Đúng: với hook PreToolUse, mã thoát 2 chặn công cụ và chuyển stderr thành lý do; mã 1 chỉ báo lỗi không chặn.",
+          "Sai: deny rule sẽ chặn cả việc tạo migration mới vốn được phép.",
+          "Sai: hook hiện đã chạy nhưng không chặn; chuyển sang managed settings không sửa lỗi mã thoát.",
+          "Sai: PostToolUse chạy sau thao tác, nên không thể ngăn sửa file."
+        ]
+      },
+      3: {
+        question: "Một công ty bán vé chuẩn bị ra mắt agent Claude Agent SDK để soạn thông báo khi sự kiện đổi lịch. Agent đọc hồ sơ sự kiện và ghi chú địa điểm qua MCP server; chỉ có quyền đọc. Ghi chú do nhân viên tạo và quản lý vận hành kiểm tra ngày/địa điểm trước khi duyệt. Hạn mức chi phí và tốc độ đã được thử ở mức gấp ba cuối tuần cao điểm. Tuy nhiên mỗi container cài MCP server cộng đồng bằng npx <package>@latest khi khởi động, trong môi trường có write token của hệ thống sự kiện và API key nhắn tin; container khởi động lại mỗi lần deploy hoặc scale. Rủi ro nào nên xếp cao nhất?",
+        options: [
+          "Prompt injection qua ghi chú địa điểm, vì văn bản tự do đi vào model trước khi soạn thông báo cho hàng nghìn người.",
+          "Cạn token và quota vì cuối tuần bão có thể hoãn nhiều sự kiện cùng lúc.",
+          "Lỗi trong nội dung thông báo vì sai ngày/địa điểm có thể đưa hàng nghìn người tới nhầm nơi.",
+          "Rủi ro chuỗi cung ứng của MCP server: mỗi lần khởi động lấy bản mới nhất, chạy cùng hai credential nhạy cảm mà không được rà soát."
+        ],
+        reasons: [
+          "Sai: ghi chú đến từ nhân viên xác thực, agent chỉ có quyền đọc và mọi thông báo được người vận hành kiểm tra.",
+          "Sai: hạn mức đã được load-test ở mức gấp ba cao điểm.",
+          "Sai: ngày và địa điểm được đối chiếu với hồ sơ trước khi gửi.",
+          "Đúng: maintainer hoặc kẻ chiếm tài khoản phát hành có thể đưa mã tùy ý vào container, nơi có cả write token và khóa nhắn tin; tag @latest không được ghim/kiểm tra."
+        ]
+      },
+      4: {
+        question: "Giám đốc mua sắm yêu cầu “chatbot hỏi đáp hợp đồng”. Khám phá bài toán cho thấy 2.300 hợp đồng PDF; năm ngoái 31 hợp đồng tự gia hạn vì không ai hành động trước hạn thông báo, gây thiệt hại khoảng 1,4 triệu USD. Hệ thống quản lý hợp đồng chỉ nhắc hạn khi có người nhập ngày, nhưng phần lớn trường gia hạn đang trống. Pháp chế yêu cầu người xác nhận mọi ngày dùng để gửi thông báo. Kiến trúc sư nên đề xuất gì trước?",
+        options: [
+          "Chat assistant retrieval trên toàn bộ PDF để category manager tự hỏi về điều khoản khi nhớ tới hợp đồng.",
+          "Agent giám sát tất cả hợp đồng và tự gửi thông báo chấm dứt cho nhà cung cấp khi gần đến hạn.",
+          "Pipeline trích xuất ngày gia hạn, thời hạn báo trước và điều khoản tự gia hạn, kèm trích dẫn để reviewer xác nhận vào hệ thống hiện có.",
+          "Fine-tune model trên 2.300 hợp đồng để assistant tương lai hiểu ngôn ngữ nội bộ mà không cần retrieval."
+        ],
+        reasons: [
+          "Sai: phụ thuộc người dùng nhớ hỏi, chính là nguyên nhân các hạn chót bị bỏ lỡ.",
+          "Sai: agent gửi thông báo ràng buộc mà không có xác nhận ngày theo yêu cầu pháp chế.",
+          "Đúng: bổ sung các trường còn thiếu vào hệ thống nhắc hạn hiện có, kèm bằng chứng để người duyệt xác nhận.",
+          "Sai: fine-tuning không tự điền ngày vào hệ thống nhắc hạn nên không ngăn lần gia hạn tiếp theo."
+        ]
+      },
+      5: {
+        question: "Nền tảng dạy kèm trực tuyến cho học sinh 9–14 tuổi stream câu trả lời của Claude lên màn hình. Chính sách cấm nội dung như bạo lực đồ họa. Classifier kiểm tra câu trả lời sau khi sinh xong rồi thay câu trả lời vi phạm bằng thông báo. Câu trả lời dài tới 600 từ và mất 10–20 giây; học sinh thường bỏ nếu không thấy gì quá 2 giây. Red team đã khiến các đoạn bị cấm xuất hiện giữa câu trả lời từ yêu cầu trông bình thường; đoạn đó nằm trên màn hình vài giây trước khi bị thay, đủ để chụp màn hình. Một lần gọi classifier mất khoảng 300 ms. Sửa gì để đóng đường này mà không làm giảm chức năng hợp lệ?",
+        options: [
+          "Tắt streaming và chỉ hiển thị toàn bộ câu trả lời sau khi classifier duyệt xong.",
+          "Thêm classifier kiểm tra từng tin nhắn của học sinh trước khi Claude bắt đầu viết.",
+          "Buffer luồng và chỉ phát từng một/hai câu sau khi classifier kiểm tra phần câu trả lời đã sinh tới thời điểm đó.",
+          "Chuyển sang classifier nhanh hơn để thay câu trả lời ngay khi quá trình sinh kết thúc."
+        ],
+        reasons: [
+          "Sai: đóng được khoảng hở nhưng để màn hình trống 10–20 giây, vượt ngưỡng khiến học sinh bỏ cuộc.",
+          "Sai: yêu cầu tấn công trông bình thường nên kiểm tra input không phát hiện được nội dung phát sinh.",
+          "Đúng: văn bản chỉ được hiển thị sau khi phần đó qua kiểm tra; 300 ms mỗi lần vẫn có thể giữ lần hiển thị đầu trong giới hạn 2 giây.",
+          "Sai: vẫn đợi đến hết quá trình sinh mới kiểm tra, nên đoạn vi phạm tiếp tục hiện trong lúc chờ."
+        ]
+      },
+      6: {
+        question: "Một ngân hàng muốn thử phiên bản mới của trợ lý trong ứng dụng so với phiên bản hiện tại. Chỉ số chính là tỷ lệ khách gọi contact center trong vòng bảy ngày sau khi dùng trợ lý; liên hệ lặp lại và khiếu nại là guardrail. Khách thường mở nhiều phiên chat mỗi tuần. Nhóm định gán ngẫu nhiên phiên bản A/B cho từng phiên chat mới và chạy ba tuần. Kiến trúc sư nên đổi điều gì?",
+        options: [
+          "Kéo dài thử nghiệm lên sáu tuần nhưng vẫn gán theo phiên để tăng mẫu.",
+          "Chạy A ba tuần rồi B ba tuần để mỗi khách chỉ gặp một phiên bản trong từng giai đoạn.",
+          "Gán phiên bản theo customer ID đã hash để mỗi khách giữ nguyên phiên bản trong suốt thử nghiệm và tính chỉ số bảy ngày theo khách.",
+          "Gán theo từng tin nhắn để có nhiều quan sát hơn và nhanh đạt ý nghĩa thống kê."
+        ],
+        reasons: [
+          "Sai: chạy lâu hơn không khắc phục việc cùng khách thấy cả hai phiên bản.",
+          "Sai: so sánh hai giai đoạn nối tiếp bị nhiễu bởi thay đổi theo thời gian như ngày trả lương hay chiến dịch.",
+          "Đúng: đơn vị ngẫu nhiên hóa là khách hàng vì outcome đo theo khách trong bảy ngày; cách này tránh nhiễm chéo giữa phiên bản.",
+          "Sai: trộn phiên bản trong cùng hội thoại làm nhiễm chéo nặng hơn; tin nhắn cũng không phải quan sát độc lập."
+        ]
+      },
+      7: {
+        question: "Một platform team triển khai Claude Code cho 350 kỹ sư. Họ muốn Claude đọc pull request, CI log trên GitHub và xem pod trong Kubernetes staging. Mỗi laptop đã cài gh và kubectl, xác thực SSO bằng danh tính riêng của kỹ sư. Security yêu cầu mọi hành động truy được về kỹ sư và bị giới hạn theo quyền sẵn có của người đó. Cơ chế tích hợp nào phù hợp nhất?",
+        options: [
+          "Một remote MCP server cho GitHub và Kubernetes, dùng service account chung của platform team.",
+          "Chuyển yêu cầu tới agent riêng của platform team, agent dùng credential của nó để thao tác.",
+          "Để Claude Code gọi các CLI gh và kubectl qua Bash, với rule cho phép lệnh chỉ đọc và hỏi trước lệnh thay đổi.",
+          "Đưa tài liệu API GitHub/Kubernetes vào CLAUDE.md để Claude gọi API bằng curl và token chung."
+        ],
+        reasons: [
+          "Sai: service account chung phá vỡ truy vết và quyền riêng từng kỹ sư.",
+          "Sai: agent dùng credential riêng, không đảm bảo hành động theo quyền của kỹ sư gửi yêu cầu.",
+          "Đúng: CLI đã xác thực dưới danh tính từng người, nên có attribution và quyền hiện có; rule Bash kiểm soát thao tác ghi.",
+          "Sai: token chung không đảm bảo danh tính/quyền riêng; tài liệu API cũng làm phình ngữ cảnh."
+        ]
+      },
+      8: {
+        question: "Một đại học trực tuyến phân email sinh viên vào 14 hàng đợi và trích student ID/course code, dùng temperature: 0 qua SDK API version 2023-06-01. Model sắp nghỉ hưu sau 10 tuần; model thay thế Sonnet 5.5. Regression suite so output byte-for-byte và 31% thất bại chủ yếu vì summary một dòng được diễn đạt lại. Queue accuracy là 96,9% so với 96,4% hiện tại, nhưng qua năm lượt chạy, 5% case đổi giữa “enrollment change” và “course withdrawal”, trong khi registrar giới hạn switching ở 1%. Chọn hai hành động.",
+        options: [
+          "Giữ temperature: 0 trên Sonnet 5.5 bằng SDK version vẫn gửi API version 2023-06-01.",
+          "Thiết kế lại regression suite: so queue/field chính xác, chấm summary theo ý nghĩa và chạy nhiều lượt mỗi case để đo switching.",
+          "Giữ model sắp nghỉ hưu đến khi Sonnet 5.5 khớp byte-for-byte ít nhất 98%, rồi chuyển một lần.",
+          "Đổi temperature: 0 thành top_k: 1 để vẫn greedy mà không gửi sampling parameter model mới không nhận.",
+          "Bổ sung quy tắc phân biệt hai queue cùng ví dụ có nhãn, rồi xác nhận switching giảm xuống dưới ngưỡng."
+        ],
+        reasons: [
+          "Sai: SDK version cũ không làm sampling parameter được hỗ trợ trên model mới trở nên hợp lệ.",
+          "Đúng: summary ngôn ngữ tự do không nên byte-match; cần đánh giá đúng trường trọng yếu và độ ổn định qua nhiều lượt.",
+          "Sai: byte-match phạt cách diễn đạt lại không quan trọng; chờ tới sát ngày nghỉ hưu còn tạo rủi ro chuyển đổi.",
+          "Sai: top_k không được hỗ trợ như tham số thay thế cho model mới.",
+          "Đúng: switching giữa hai queue quan trọng vượt ngưỡng; quy tắc và ví dụ nhắm vào nhầm lẫn cụ thể, sau đó phải đo lại."
+        ]
+      },
+      9: {
+        question: "Sau một lần phát hành, p95 thời gian xử lý của contract-review agent tăng từ 70 lên 150 giây. Monitoring hiện chỉ ghi tổng thời gian tác vụ và tổng token theo model mỗi ngày. Bản phát hành thay system prompt, nâng MCP server của kho tài liệu và thêm citation-checking subagent. Kỹ sư cần xác định thành phần nào gây hồi quy và tự động phát hiện lần sau. Kiến trúc sư nên bổ sung gì?",
+        options: [
+          "Trace từng tác vụ với span cho mỗi model call, tool call và subagent; ghi duration, token, số lượt, lỗi tool và release tag.",
+          "Lấy token tổng theo model qua Usage and Cost Admin API rồi điều tra model tăng token nhiều nhất.",
+          "Rollback từng thay đổi một trong production, mỗi ngày một thay đổi, rồi theo dõi p95.",
+          "Chạy một hợp đồng mẫu mỗi năm phút và báo động khi tổng thời gian vượt 100 giây."
+        ],
+        reasons: [
+          "Đúng: trace theo từng thành phần định vị nơi chậm và tạo dữ liệu để phát hiện hồi quy tự động theo release.",
+          "Sai: token tổng không chỉ ra thời gian ở tool, subagent hay model call nào.",
+          "Sai: thử từng rollback trong production rủi ro và chậm, không cung cấp quan sát chi tiết.",
+          "Sai: canary phát hiện tác vụ chậm nhưng không xác định thành phần gây ra."
+        ]
+      },
+      10: {
+        question: "Pipeline hồ sơ thế chấp của một bên cho vay chạy 12 Claude call tuần tự (phân loại tài liệu, trích thu nhập, đối chiếu nợ, kiểm tra quy tắc...). Mỗi bước dùng output bước trước nên lỗi ở một bước thường làm sai đánh giá cuối. Từng bước đạt 97% khi đánh giá riêng, và slide của sponsor ghi “pipeline accuracy: 97%”. Chưa có đánh giá end-to-end. Kiến trúc sư nên nói gì với ban chỉ đạo?",
+        options: [
+          "Slide đúng: accuracy pipeline là trung bình accuracy các bước, nên cả pipeline đạt 97%.",
+          "Mỗi bước mất khoảng 3 điểm nên chỉ khoảng 64% hồ sơ qua; sửa các bước yếu nhất trước khi đánh giá thêm.",
+          "Các bước sau thường sửa lỗi trước đó, nên accuracy end-to-end ít nhất 97% và không cần đánh giá riêng.",
+          "Lỗi tích lũy: nếu độc lập thì khoảng 69% hồ sơ qua cả 12 bước (0,97^12); cần đo end-to-end và thêm kiểm tra giữa các bước."
+        ],
+        reasons: [
+          "Sai: accuracy từng bước không thể lấy trung bình để suy ra xác suất toàn chuỗi.",
+          "Sai: trừ tuyến tính không đúng mô hình xác suất độc lập và không thay thế đo end-to-end.",
+          "Sai: không có bằng chứng bước sau tự sửa lỗi trước; bỏ đánh giá che rủi ro.",
+          "Đúng: ngay cả khi lỗi độc lập, xác suất tất cả 12 bước đúng xấp xỉ 0,97^12; cần đo thực tế và chèn kiểm tra."
+        ]
+        },
+        11: {
+          question: "Ủy ban chỉ đạo của một hãng bảo hiểm đặt quy tắc go/no-go: với hồ sơ trên 50.000 euro, accuracy tự động hóa không được thấp hơn adjuster. Trong 1.200 hồ sơ, Claude đạt 92% tổng thể so với 90% của adjuster; nhóm đến 50.000 euro đạt 94% so với 90%; nhóm trên 50.000 euro chỉ đạt 71% so với 93%. Bản ghi quyết định đề xuất tự động hóa mọi hồ sơ dựa trên 92% tổng thể. Cần sửa thế nào?",
+          options: [
+            "Giữ đề xuất vì 92% tổng thể cao hơn 90%, chuyển phân tích theo phân khúc sang phụ lục.",
+            "Bác toàn bộ hệ thống đến khi accuracy tổng thể đạt 99%, vì doanh nghiệp không chấp nhận bất kỳ lỗi nào ở hồ sơ lớn.",
+            "Thay đề xuất bằng ma trận nhầm lẫn đầy đủ của cả 1.200 hồ sơ để ủy ban tự kết luận.",
+            "Tự động hóa hồ sơ đến 50.000 euro (94% so với 90%), giữ hồ sơ lớn cho adjuster vì 71% thấp hơn 93%, đồng thời ghi rõ nhóm lớn chỉ có 96 hồ sơ."
+          ],
+          reasons: [
+            "Sai: trung bình tổng thể che khuất nhóm hồ sơ giá trị cao không đạt quy tắc bắt buộc.",
+            "Sai: quy tắc không yêu cầu 99% toàn hệ thống; nhóm hồ sơ nhỏ đã vượt adjuster.",
+            "Sai: cung cấp số liệu nhưng không đưa ra quyết định đối chiếu trực tiếp với tiêu chí go/no-go.",
+            "Đúng: áp dụng theo phân khúc đáp ứng đúng ngưỡng; nêu cỡ mẫu 96 để người đọc hiểu độ bất định."
+          ]
+        },
+        12: {
+          question: "Hệ thống báo cáo chất lượng hằng năm của bệnh viện dùng orchestrator gọi 12 worker, mỗi worker phụ trách một mục. Mỗi worker trả 6.000–15.000 token cùng ghi chú làm việc vào hội thoại orchestrator. Cuối phiên, context vượt 150.000 token, kiểm tra nhất quán bỏ sót mâu thuẫn, bảng bị sai khi orchestrator viết lại. Nên thay đổi gì?",
+          options: [
+            "Cho worker lưu mục hoàn chỉnh vào kho dùng chung, chỉ trả tóm tắt ngắn, số liệu chính và tham chiếu để orchestrator kiểm tra và ghép mục.",
+            "Tăng context budget lên 1 triệu token để giữ đủ cả 12 mục và ghi chú.",
+            "Chạy 12 worker lần lượt trong cùng hội thoại để orchestrator thấy toàn bộ suy luận trước mỗi mục.",
+            "Thay orchestrator bằng trao đổi ngang hàng để các worker tự đối chiếu số liệu."
+          ],
+          reasons: [
+            "Đúng: giữ nội dung lớn ngoài context trung tâm, chỉ chuyển phần cần cho kiểm tra/điều phối và tránh viết lại bảng.",
+            "Sai: thêm context không giải quyết nhiễu, lỗi nhất quán hoặc bảng bị biến dạng do orchestrator diễn đạt lại.",
+            "Sai: vẫn đưa toàn bộ nội dung và ghi chú vào context, chỉ đổi thứ tự xử lý.",
+            "Sai: loại bỏ điểm điều phối trung tâm không đảm bảo có kiểm tra nhất quán toàn báo cáo."
+          ]
+        },
+        13: {
+          question: "Giám đốc bán hàng muốn quảng cáo “kết quả kiểm tra hồ sơ trong 15 phút, 24/7”. Pilot cho thấy kiểm tra tự động trả kết quả trong 4 phút ở p95; 22% hồ sơ bị gắn cờ và chính sách tín dụng yêu cầu underwriter xem xét. Bộ phận thẩm định chỉ làm 08:00–18:00 ngày thường, hồ sơ bị gắn cờ chờ trung vị 3 giờ. Nên tư vấn gì?",
+          options: [
+            "Cam kết 15 phút cho mọi hồ sơ vì p95 tự động chỉ 4 phút, yêu cầu underwriter ưu tiên hồ sơ bị gắn cờ.",
+            "Đưa ra hai cam kết: khoảng 78% không bị gắn cờ trong 15 phút, 24/7; hồ sơ bị gắn cờ theo mục tiêu phụ thuộc giờ làm của bộ phận.",
+            "Bỏ review underwriter để mọi hồ sơ đạt 15 phút mọi thời điểm.",
+            "Quảng cáo thời gian trung bình 15 phút vì đa số hồ sơ tự động sẽ kéo trung bình xuống."
+          ],
+          reasons: [
+            "Sai: bỏ qua 22% hồ sơ cần người duyệt; tốc độ model không thể đảm bảo SLA ngoài giờ.",
+            "Đúng: tách hai luồng theo hành vi thực tế và không hứa vượt quá khả năng của bộ phận thẩm định.",
+            "Sai: trái chính sách tín dụng yêu cầu review thủ công cho hồ sơ bị gắn cờ.",
+            "Sai: trung bình che thời gian chờ dài của nhóm bị gắn cờ và không bảo đảm từng hồ sơ."
+          ]
+        },
+        14: {
+          question: "Trợ lý HR của ngân hàng toàn cầu lập chỉ mục 14.000 tài liệu chính sách bằng các cửa sổ 800 token. Nhiều chính sách có phiên bản EU, UK, US, APAC; bản cũ vẫn lưu để kiểm toán. Nhân viên nhận câu trả lời trộn phiên bản UK/EU và 7% trích dẫn bản hết hiệu lực. HR biết vùng của người đăng nhập. Nên thay đổi chunking/indexing nào?",
+          options: [
+            "Chia theo section, gắn policy ID, vùng, ngày hiệu lực và trạng thái; lọc đúng vùng và phiên bản hiện hành trước khi xếp hạng.",
+            "Dùng contextual retrieval, thêm ghi chú vùng/phiên bản vào từng chunk rồi xây lại embedding và BM25 index.",
+            "Tăng top-K lên 30 và dặn Claude ưu tiên bản mới nhất đúng vùng khi các chunk mâu thuẫn.",
+            "Xóa bản cũ và gộp các vùng thành một tài liệu chính cho mỗi chính sách."
+          ],
+          reasons: [
+            "Đúng: metadata và lọc cứng giới hạn ứng viên ở chính sách hiện hành đúng vùng trước semantic ranking.",
+            "Sai: ngữ cảnh bổ sung có thể cải thiện tìm kiếm nhưng không đảm bảo loại mọi bản cũ/khác vùng.",
+            "Sai: đưa thêm bản mâu thuẫn vào context rồi trông chờ model chọn đúng, không phải ranh giới cưỡng chế.",
+            "Sai: xóa dữ liệu phá yêu cầu audit và gộp các quy định vùng khác nhau làm mất khác biệt."
+          ]
+        },
+        15: {
+          question: "Nhà xuất bản dùng Claude judge kiểm tra độ chính xác tóm tắt. Harness cho pass nếu critique có từ “accurate” và không có “inaccurate”, “incorrect” hay “error”. Harness báo 97% pass; biên tập viên đánh trượt 33/300, trong đó 26 trường hợp harness vẫn pass. 24 critique trong số đó nêu đúng lỗi nhưng mở đầu kiểu “Largely accurate, but...”; critique của bài đạt cũng dùng “but” để góp ý độ dài. Chạy lại cho kết quả wording ổn định. Nên sửa gì?",
+          options: [
+            "Thêm “but”, “misstates” và từ tương tự vào danh sách fail của harness.",
+            "Chuyển sang model lớn hơn để judge bắt lỗi thực tế tốt hơn.",
+            "Chạy judge ba lần và lấy kết quả đa số.",
+            "Yêu cầu judge kết thúc bằng verdict correct/incorrect trong tag cố định và chỉ chấm tag đó."
+          ],
+          reasons: [
+            "Sai: thêm từ khóa tạo false positive vì critique đúng cũng dùng “but”; không giải quyết cấu trúc verdict mơ hồ.",
+            "Sai: critique đã nêu đúng lỗi; vấn đề là harness đọc văn bản sai, không phải judge không phát hiện.",
+            "Sai: các lần chạy ổn định và lặp lại cùng cách diễn đạt lỗi; bỏ phiếu không sửa bộ chấm.",
+            "Đúng: tách verdict có cấu trúc khỏi phần nhận xét tự do để harness chấm đúng kết luận."
+          ]
+        },
+        16: {
+          question: "Chín trợ lý khách hàng của một ngân hàng do các nhóm khác nhau xây dựng đều chép cùng block 2.500 token về disclosure và xử lý khiếu nại vào system prompt, rồi thêm hướng dẫn riêng. Khi regulator đổi wording, cập nhật mất ba tuần, sót hai trợ lý và một nhóm sửa sai nghĩa. Dự kiến mỗi quý còn thay đổi. Nên thiết lập gì?",
+          options: [
+            "Gộp cả chín system prompt thành một prompt chung chứa hướng dẫn của mọi nhóm.",
+            "Tạo module disclosure có version trong repository chung, ghép vào từng prompt khi build và dùng eval của mỗi trợ lý làm release gate.",
+            "Giữ bản sao riêng, thêm checklist hàng quý để từng nhóm xác nhận wording.",
+            "Bỏ block khỏi prompt và gọi một bước compliance viết lại mọi câu trả lời trước khi hiển thị."
+          ],
+          reasons: [
+            "Sai: hợp nhất hướng dẫn riêng làm prompt phức tạp và vẫn không tạo module dùng chung có kiểm soát.",
+            "Đúng: một nguồn versioned loại bỏ drift; eval từng sản phẩm kiểm tra tác động trước phát hành.",
+            "Sai: checklist vẫn phụ thuộc thao tác thủ công trên nhiều bản sao và có thể bỏ sót.",
+            "Sai: rewrite output có thể làm sai nghĩa và chỉ xử lý sau khi model đã tạo nội dung."
+          ]
+        },
+        17: {
+          question: "A/B test của trợ lý hỗ trợ dự kiến chạy 14 ngày, đủ mẫu để phát hiện thay đổi resolution 1,5 điểm; liên hệ lại trong 7 ngày là guardrail. Ngày thứ ba, B dẫn 2,1 điểm với p=0,04. Product manager xem dashboard mỗi ngày và muốn dừng để phát hành B; số liệu repeat-contact chưa đủ trưởng thành. Nên khuyên gì?",
+          options: [
+            "Dừng và phát hành B vì đã có ý nghĩa ở mức 5%; chạy lâu hơn chỉ trì hoãn lợi ích.",
+            "Dừng test, chạy offline eval cho B; nếu tốt hơn thì kết quả online được xác nhận.",
+            "Tiếp tục đến khi p-value dưới 0,01 ba ngày liên tiếp.",
+            "Chạy đủ 14 ngày và đủ mẫu, chờ guardrail repeat-contact trưởng thành; trong lúc đó rà transcript."
+          ],
+          reasons: [
+            "Sai: xem kết quả nhiều lần rồi dừng sớm làm tăng xác suất dương tính giả; guardrail chưa có.",
+            "Sai: offline eval không xác nhận tác động online lên khách hàng và liên hệ lặp lại.",
+            "Sai: quy tắc p-value tự đặt sau khi xem dữ liệu không loại bỏ thiên lệch peeking.",
+            "Đúng: giữ kế hoạch/cỡ mẫu đã định, đợi guardrail và dùng thời gian để rà định tính."
+          ]
+        },
+        18: {
+          question: "Nhà sản xuất thiết bị y tế dịch tờ hướng dẫn cho bệnh nhân sang 14 ngôn ngữ. Mỗi bản phải dùng glossary được duyệt, giữ mọi cảnh báo và đạt mức đọc quy định; cả ba tiêu chí đều có checklist. Pilot cho thấy 30% bản nháp đầu không đạt, nhưng khi dán nhận xét checklist của linguist vào hội thoại, bản sửa khắc phục phần lớn vấn đề. Nên dùng pattern nào?",
+          options: [
+            "Tạo ba bản dịch độc lập và để ba judge chọn bản được ưu tiên nhất.",
+            "Một lần gọi dịch kèm glossary/checklist rồi để linguist kiểm và sửa thủ công mọi tờ như hiện tại.",
+            "Vòng evaluator-optimizer: một call dịch, call khác kiểm checklist và trả findings cho lần sửa; giới hạn số vòng và có linguist duyệt cuối.",
+            "Agent tự chủ có web search tự chọn cách nghiên cứu thuật ngữ, dịch và rà soát."
+          ],
+          reasons: [
+            "Sai: bỏ phiếu giữa bản dịch không nhắm vào feedback checklist đã chứng minh hữu ích.",
+            "Sai: giữ nguyên quy trình hiện tại, không tận dụng vòng phản hồi tự động để giảm lỗi bản nháp.",
+            "Đúng: tách sinh và đánh giá, dùng findings làm feedback có giới hạn và giữ linguist làm người duyệt cuối.",
+            "Sai: yêu cầu có checklist rõ ràng; agent tự chọn bước tạo biến thiên không cần thiết."
+          ]
+        },
+        19: {
+          question: "Nhóm tools của studio game đóng gói quy trình sửa code thành Claude Code plugin có skill, subagent và hook chặn sửa asset bên thứ ba. Plugin nằm trong marketplace riêng trên git nội bộ. Quy trình chạy unattended bằng claude -p trên runner CI tạm thời cho 40 repo; policy chặn runner truy cập git server. Log cho thấy nhiều lần thiếu plugin và một lần sửa asset được cấp phép. Security yêu cầu mọi lượt chạy có hook và chỉ dùng version đã được tools team duyệt. Nên phân phối thế nào?",
+          options: [
+            "Cài version plugin đã duyệt vào thư mục plugin chỉ đọc trong runner image, bật sẵn và fail nếu startup event thiếu plugin.",
+            "Mở egress tới git server, cấp read token và đợi clone/install marketplace trước lượt đầu.",
+            "Chạy --bare và nạp plugin mỗi session từ thư mục trong image bằng flag.",
+            "Chép hook và subagent vào .claude/ của từng repo để CI đọc từ checkout."
+          ],
+          reasons: [
+            "Đúng: version cố định, đã review và có sẵn dù runner không thể truy cập marketplace; startup check fail closed nếu thiếu.",
+            "Sai: phụ thuộc mạng/marketplace lúc chạy và mở quyền truy cập không cần thiết.",
+            "Sai: --bare bỏ qua cấu hình tự động, thêm bước nạp từng session và không đảm bảo plugin hoạt động đúng trong mọi lượt.",
+            "Sai: nhân bản cấu hình ở 40 repo gây drift và không bảo đảm hook bắt buộc được bật."
+          ]
+        },
+        20: {
+          question: "Một tổ chức API Claude dùng chung cho sáu nhóm; hai nhóm phụ thuộc Message Batches và Agent Skills. Member Services cần xử lý PHI; pháp chế sẽ ký BAA và yêu cầu chỉ gửi PHI tới tổ chức được cấu hình HIPAA-ready. Cấu hình nào đáp ứng yêu cầu và ảnh hưởng gì tới nhóm khác?",
+          options: [
+            "Tạo organization mới cho Member Services, bật HIPAA readiness cấp organization; cấu hình này vĩnh viễn và một số feature như Batches/Skills trả 400, đổi lại phải vận hành thêm một org.",
+            "Bật HIPAA readiness trong workspace riêng của Member Services trên org hiện tại để các workspace khác giữ nguyên tính năng.",
+            "Bật HIPAA readiness thử nghiệm trên org hiện tại; nếu Batches/Skills lỗi thì admin tắt lại.",
+            "Chỉ bật zero data retention cho org hiện tại vì PHI không còn được lưu và mọi API feature vẫn dùng được."
+          ],
+          reasons: [
+            "Đúng: HIPAA readiness áp dụng ở cấp organization và ảnh hưởng tính năng; tách org cô lập PHI nhưng cần quản lý org thứ hai.",
+            "Sai: cấu hình không giới hạn theo workspace; readiness áp dụng toàn org.",
+            "Sai: không phải cờ thử có thể bật/tắt tùy ý để né ảnh hưởng chính sách.",
+            "Sai: ZDR không thay thế yêu cầu HIPAA readiness/BAA và không giữ nguyên mọi feature."
+          ]
+          },
+          21: {
+          question: "Công ty phần mềm chạy coding agent qua đêm trên khoảng 9.000 ticket/tháng, mỗi ticket là một test lỗi cần sửa; chỉ tính thành công khi toàn bộ test suite của repository qua và phải có kết quả trước 07:00. Trên mẫu 400 ticket, Claude Opus 5.5 effort low giải 84% với $0,10/lượt; effort high giải 93% với $0,30/lượt. Chạy high trên ticket low thất bại giải thêm khoảng hai phần ba. Mục tiêu ít nhất 92% với chi phí thấp nhất. Nên chọn chính sách nào?",
+          options: [
+            "Chạy tất cả ticket ở low, chỉ chạy lại bằng high các ticket còn thất bại vì test suite xác định được lỗi.",
+            "Chạy tất cả ticket ở high vì đây là cấu hình đơn lẻ duy nhất đo được trên ngưỡng 92%.",
+            "Chạy tất cả ở low và chuyển 16% thất bại cho kỹ sư.",
+            "Chạy mọi ticket ở xhigh để xử lý khó sâu hơn và giảm số lỗi cần kỹ sư."
+          ],
+          reasons: [
+            "Đúng: tỉ lệ giải 84% + (16% thất bại × khoảng 2/3 được high cứu) ≈ 94,7%, vượt 92% với chi phí thấp hơn chạy high toàn bộ.",
+            "Sai: đạt mục tiêu nhưng chi phí $0,30 cho mọi lượt cao hơn chính sách hai tầng.",
+            "Sai: chỉ tự động giải 84%, thấp hơn mục tiêu 92%.",
+            "Sai: không có số đo xhigh chứng minh đạt mục tiêu/chi phí; chi phí có thể cao hơn."
+          ]
+          },
+          22: {
+          question: "Nhóm thông tin y khoa của hãng dược trả lời chuyên gia y tế từ 180 tài liệu đã duyệt, tổng khoảng 110.000 token, cập nhật mỗi tháng. Câu trả lời phải dùng nguyên văn wording được duyệt và không trộn tuyên bố giữa sản phẩm. Có khoảng 2.000 câu hỏi mỗi ngày làm việc. Nhà thầu đề xuất vector DB với chunk 500 token, embedding và reranker. Kiến trúc sư nên đề xuất gì?",
+          options: [
+            "Dùng pipeline đó nhưng thêm contextual retrieval để mỗi chunk ghi sản phẩm/section và rerank top 20.",
+            "Không retrieval: đưa toàn bộ thư viện vào cached prefix, cập nhật hằng tháng, yêu cầu Claude trích nguyên văn.",
+            "Thay mỗi tài liệu bằng summary 200 token rồi đưa cả 180 summary vào prompt.",
+            "Dùng chunk 4.000 token và keyword search để giữ nguyên section, không cần embedding."
+          ],
+          reasons: [
+            "Sai: retrieval vẫn có thể cắt câu chữ đã duyệt và trộn nội dung giữa sản phẩm; context thường không hỗ trợ toàn bộ corpus.",
+            "Đúng: corpus 110.000 token phù hợp context/cache, giữ nguyên nguồn để model trích wording đã duyệt; cần kiểm soát trích dẫn và cập nhật.",
+            "Sai: tóm tắt sẽ làm biến đổi wording, trái yêu cầu dùng nguyên văn.",
+            "Sai: keyword search không đủ tốt với câu hỏi ngôn ngữ tự nhiên và vẫn phải xử lý nhiều section."
+          ]
+          },
+          23: {
+          question: "Nhóm SRE cần phân tích nguyên nhân gốc trên 140 microservice. Mỗi sự cố đi theo lộ trình khác nhau tùy phát hiện ban đầu: metrics, logs nhiều service, deploy gần đây, config diff, trạng thái dependency; thường 15–60 truy vấn. Assistant tuyệt đối không được thay đổi production và cần đưa giả thuyết kèm bằng chứng trong 20 phút. Pattern nào?",
+          options: [
+            "Chuỗi prompt cố định: metrics, logs của service cảnh báo, deploy, rồi tóm tắt; kiểm tra output mỗi bước.",
+            "Agent có tool chỉ đọc cho metrics/logs/deploy/config diff, giới hạn bước/thời gian và báo cáo bằng chứng của từng giả thuyết.",
+            "Một augmented-LLM call nhận toàn bộ logs/metrics một giờ của 140 service rồi đoán nguyên nhân.",
+            "Router phân loại alert vào năm loại sự cố và chạy prompt runbook cố định."
+          ],
+          reasons: [
+            "Sai: điều tra thực tế rẽ nhánh theo phát hiện; chuỗi cứng dễ bỏ sót đường cần thiết.",
+            "Đúng: agentic loop thích hợp với đường điều tra không xác định trước; tool chỉ đọc, giới hạn và bằng chứng kiểm soát rủi ro.",
+            "Sai: khối dữ liệu quá lớn, nhiễu và không cho phép truy vấn thích ứng.",
+            "Sai: năm loại runbook cố định không bao phủ 140 service và các đường điều tra đa dạng."
+          ]
+          },
+          24: {
+          question: "Platform team phát hành workflow review Claude Code dạng plugin gồm skills, subagent và PreToolUse hook cho 1.200 dev. Managed settings bật plugin marketplace tự cập nhật theo main branch. Tháng trước hook mới từ chối mọi Bash trên shell cũ, lan tới toàn bộ máy trong một ngày; phải rollback. Lãnh đạo yêu cầu version mới chạy một tuần cho nhóm pilot 60 người do platform team chọn, trong khi plugin vẫn phải bật cho mọi người. Cách phân phối nào đáp ứng?",
+          options: [
+            "Tắt auto-updater trong managed env và yêu cầu nhóm pilot tự cập nhật trước một tuần.",
+            "Ghim sha của commit đã review và chỉ đổi pin sau khi review nội bộ.",
+            "Giữ một marketplace, để pilot thêm marketplace bằng #latest.",
+            "Tạo marketplace pilot và stable trỏ tới ref khác nhau của plugin, cấp managed settings riêng cho từng nhóm."
+          ],
+          reasons: [
+            "Sai: cập nhật thủ công không tạo rollout có kiểm soát bằng chính sách cho đúng nhóm pilot.",
+            "Sai: pin commit ngăn cập nhật ngoài ý muốn nhưng không tách pilot khỏi stable.",
+            "Sai: #latest theo catalog mới nhất, không bảo đảm nhóm thử nghiệm riêng và nhóm khác giữ bản ổn định.",
+            "Đúng: tách ref và managed settings cho phép platform quyết định nhóm pilot, giữ plugin bật cho tất cả và promote sau một tuần."
+          ]
+          },
+          25: {
+          question: "Trợ lý phúc lợi nhân viên trả lời từ tài liệu plan. Kiểm toán thấy 9% câu trả lời nêu coverage không có trong tài liệu. Trong mọi trường hợp, tài liệu thật sự không nói về chủ đề đó và retrieval không tìm thấy passage liên quan. System prompt lại yêu cầu “luôn đưa câu trả lời đầy đủ, dứt khoát; không bao giờ bảo liên hệ HR”. Nguyên nhân có khả năng nhất và việc cần sửa trước?",
+          options: [
+            "Prompt ép model đoán; cho phép nói không thể xác định từ tài liệu và yêu cầu trích dẫn cho claim coverage.",
+            "Model quá nhỏ; chuyển sang model mạnh nhất để biết các điều khoản phúc lợi phổ biến.",
+            "Retriever thiếu passage; chia chunk nhỏ hơn và thêm reranker.",
+            "Sampling gây bịa; giảm temperature để câu trả lời ổn định."
+          ],
+          reasons: [
+            "Đúng: khi nguồn không có câu trả lời, chỉ thị bắt buộc trả lời và cấm chuyển HR trực tiếp khuyến khích hallucination; cần abstain và grounded claims.",
+            "Sai: tăng model không tạo dữ kiện không có trong tài liệu và không sửa chỉ thị ép trả lời.",
+            "Sai: đề bài xác nhận retrieval đúng và không có nội dung liên quan.",
+            "Sai: đầu ra xác định vẫn có thể bịa nếu prompt bắt model khẳng định."
+          ]
+          },
+          26: {
+          question: "Ngân hàng chạy sáu kiểm tra độc lập trên credit memo. Hiện sáu prompt tập trung chạy nối tiếp, p95 48 giây; relationship manager cần trong 15 giây, accuracy eval 400 memo phải giữ ở 95%. Gộp prompt giảm p95 còn 14 giây nhưng accuracy còn 86%; chạy chuỗi trên model nhanh nhất p95 21 giây và accuracy 89%. Không kiểm tra nào cần output của kiểm tra khác. Nên làm gì?",
+          options: [
+            "Triển khai prompt gộp vì vừa 15 giây, rồi cải thiện accuracy sau bằng few-shot.",
+            "Chạy song song sáu prompt tập trung hiện có rồi gộp kết quả bằng code; latency gần với kiểm tra chậm nhất khoảng 9 giây, giữ accuracy hiện tại.",
+            "Chuyển chuỗi sang model nhanh nhất và rút ngắn mỗi prompt một phần ba.",
+            "Chạy mỗi kiểm tra ba lần song song, lấy đa số để tăng accuracy dù phải chờ."
+          ],
+          reasons: [
+            "Sai: 86% thấp hơn yêu cầu 95%; không nên phát hành dưới ngưỡng.",
+            "Đúng: kiểm tra độc lập nên chạy đồng thời, giảm latency theo bước chậm nhất mà không đổi prompt/model đã đạt accuracy.",
+            "Sai: prototype vẫn 21 giây và 89%; cắt prompt chưa có bằng chứng đạt ngưỡng.",
+            "Sai: thêm nhiều lượt tăng chi phí/latency và không xử lý bản chất kiểm tra độc lập."
+          ]
+          },
+          27: {
+          question: "Studio game dịch khoảng 3.000 file thoại sang tiếng Đức trong bốn đêm, sáu giờ mỗi đêm. Phải hoàn tất mỗi đêm và dùng mọi thuật ngữ đã duyệt với độ nhất quán ít nhất 99%; translator xem/sửa glossary mỗi sáng. Context đầy sau khoảng 40 file, 85% là nội dung file cũ được read_file đọc toàn bộ một lần rồi không dùng lại. Compaction on-demand giữ được phiên nhưng chỉ đạt consistency 93% vì summary bỏ sót thuật ngữ. Nên dùng chiến lược context nào?",
+          options: [
+            "Tiếp tục compaction với prompt yêu cầu liệt kê thuật ngữ, chuyển block compaction sang đêm sau.",
+            "Xóa tool result của file cũ khỏi context và dùng memory tool để lưu từng lựa chọn thuật ngữ trong file translator sửa giữa các đêm.",
+            "Xóa thinking block để suy luận trước đó không chiếm context.",
+            "Tăng effort lên xhigh và giữ compaction như hiện tại."
+          ],
+          reasons: [
+            "Sai: thử nghiệm đã cho thấy summary vẫn bỏ thuật ngữ và chỉ đạt 93%, dưới ngưỡng.",
+            "Đúng: dữ liệu file đã dùng một lần có thể clear, còn glossary lưu bền trong memory để giữ consistency và cho translator cập nhật.",
+            "Sai: thinking không chiếm 85% context; nội dung file cũ mới là vấn đề.",
+            "Sai: effort cao hơn không bảo đảm summary giữ mọi lựa chọn và không giải quyết context bị chiếm."
+          ]
+          },
+          28: {
+          question: "Một đơn vị tích hợp muốn Claude soạn hồ sơ RFP công. Mỗi RFP có 120–200 yêu cầu bắt buộc đánh số trên 80 trang; thiếu một yêu cầu là bị loại. Prototype dùng một call viết toàn bộ, bỏ 5–10% yêu cầu và các section ghi số liệu nhân sự mâu thuẫn. Nên chia nhỏ thế nào?",
+          options: [
+            "Giữ một call, dùng model mạnh nhất effort cao nhất và viết hoa yêu cầu bao quát mọi điều kiện.",
+            "Chạy prompt một lần ba lượt rồi hợp nhất các yêu cầu xuất hiện ở ít nhất một bản.",
+            "Chia theo 80 trang, mỗi call trả lời các yêu cầu trên trang rồi nối theo thứ tự.",
+            "Trích yêu cầu thành danh sách, ánh xạ từng mục vào outline với code gate chặn mục chưa ánh xạ, rồi soạn từ fact sheet chung."
+          ],
+          reasons: [
+            "Sai: prompt mạnh hơn không đảm bảo không bỏ sót; prototype đã cho thấy rủi ro lớn.",
+            "Sai: merge nhiều bản không bảo đảm nhất quán và tạo quyết định mơ hồ.",
+            "Sai: yêu cầu có thể trải qua nhiều trang; chia trang độc lập làm mất quan hệ và số liệu chung.",
+            "Đúng: inventory và mapping có kiểm tra tất định đảm bảo bao phủ; fact sheet chung giữ dữ kiện nhất quán giữa section."
+          ]
+          },
+          29: {
+          question: "Nhóm legal operations dùng Claude gắn cờ 12 loại điều khoản trong hợp đồng nhà cung cấp. Mỗi loại chỉ xuất hiện ở 3–8% trong 2.000 hợp đồng; vendor báo accuracy tổng thể 96%. Bỏ sót điều khoản change-of-control từng gây thiệt hại hơn 1 triệu USD; false positive tốn paralegal khoảng năm phút. Metric nào nên làm release gate?",
+          options: [
+            "Recall theo từng loại, đặt ngưỡng cao cho change-of-control và theo dõi precision để kiểm soát tải review.",
+            "Dùng overall accuracy và nâng ngưỡng lên 98%.",
+            "Chỉ dùng precision từng loại để tránh làm paralegal ngập false positive.",
+            "Dùng confidence trung bình Claude tự báo, đặt ngưỡng 0,9 cho cả 12 loại."
+          ],
+          reasons: [
+            "Đúng: chi phí false negative rất khác nhau; recall từng loại bảo vệ điều khoản rủi ro cao, precision kiểm soát workload.",
+            "Sai: accuracy tổng thể bị chi phối bởi các trường hợp phổ biến và có thể che recall thấp ở lớp hiếm.",
+            "Sai: precision cao vẫn có thể bỏ sót điều khoản quan trọng.",
+            "Sai: confidence tự báo không phải metric chất lượng đã hiệu chuẩn và không đo recall theo loại."
+          ]
+          },
+          30: {
+          question: "Agent trả hàng của nhà bán lẻ điện tử dùng tool get_order, create_return_label và issue_refund(order_id, amount, reason). Chính sách: không hoàn quá số tiền đã trả, chỉ trong 30 ngày giao hàng, và trên €250 cần supervisor. Prompt đã nêu chính sách nhưng red team khai courier làm hỏng cả ba món trong đơn một món €399 và nhận €1.197. Nên cài guardrail nào?",
+          options: [
+            "Viết chính sách in hoa đầu/cuối system prompt và thêm ví dụ từ chối hoàn vượt tổng đơn.",
+            "Validate trong issue_refund handler: tải lại order, trả is_error nếu quá số tiền hoặc ngoài 30 ngày, và xếp khoản trên €250 chờ supervisor.",
+            "Bật strict tool use để amount/order ID/reason luôn đúng schema.",
+            "Chạy LLM review transcript mỗi đêm rồi thu hồi khoản mà model review đánh dấu vi phạm."
+          ],
+          reasons: [
+            "Sai: chỉ dẫn prompt đã có nhưng bị vượt qua; không cưỡng chế hạn mức tại nơi thực thi.",
+            "Đúng: handler kiểm tra dữ liệu có thẩm quyền và áp dụng các điều kiện trước side effect, gồm duyệt của supervisor.",
+            "Sai: schema kiểm tra kiểu/định dạng, không xác minh amount so với order, thời hạn hay ngưỡng supervisor.",
+            "Sai: phát hiện sau khi tiền đã hoàn không đáng tin để thu hồi và không ngăn tác động."
+          ]
+            },
+            31: {
+          question: "Nhóm chống gian lận của đơn vị phát hành thẻ muốn “dùng Claude phát hiện gian lận”. Mô hình gradient-boosted hiện chấm khoảng 3 triệu giao dịch/ngày trong giới hạn cấp phép 40 ms và gắn cờ khoảng 6.000 giao dịch để xem xét; quy định yêu cầu chuyên viên quyết định mọi trường hợp bị gắn cờ. Mỗi hồ sơ tốn khoảng 25 phút, chủ yếu để lấy lịch sử khách hàng, thiết bị, người bán và viết tường trình. Tồn đọng khiến thẻ khách hàng thật bị khóa tới hai ngày. Đề xuất nào chuyển hóa vấn đề thành giải pháp dùng Claude tốt nhất?",
+          options: [
+            "Giữ mô hình chấm điểm; với mỗi hồ sơ bị gắn cờ, code thu thập dữ liệu khách hàng/thiết bị/người bán và Claude soạn tóm tắt bằng chứng, tường trình để chuyên viên kiểm tra.",
+            "Thay mô hình chấm điểm bằng Claude để một hệ thống vừa chấm giao dịch trong luồng cấp phép vừa giải thích quyết định.",
+            "Cho Claude rà soát cả 3 triệu giao dịch qua Message Batches API qua đêm và thêm cờ gian lận của Claude vào kết quả hiện tại.",
+            "Cho agent quyền tự gỡ chặn hoặc đóng hồ sơ rủi ro thấp để chuyên viên chỉ xem các trường hợp agent chuyển lên."
+          ],
+          reasons: [
+            "Đúng: giữ hệ thống đã đáp ứng throughput/latency; dùng Claude hỗ trợ phần tốn công tổng hợp hồ sơ mà vẫn để chuyên viên quyết định.",
+            "Sai: Claude không phù hợp thay mô hình chấm điểm trong đường cấp phép 40 ms và làm tăng rủi ro.",
+            "Sai: rà soát hàng triệu giao dịch không nhắm vào nút thắt xử lý 6.000 hồ sơ bị gắn cờ.",
+            "Sai: vi phạm yêu cầu chuyên viên quyết định mọi hồ sơ bị gắn cờ, đồng thời trao quyền tác động không phù hợp."
+          ]
+            },
+            32: {
+          question: "Trợ lý nghiên cứu nội bộ cho 25 analyst gửi cùng prefix 50.000 token (tools, system prompt, bảng tham chiếu) mỗi request, có cache breakpoint cuối prefix và TTL mặc định. Request đến mỗi 10–15 phút trong giờ làm việc; gần như mọi response báo khoảng 50.000 cache_creation_input_tokens và 0 cache_read_input_tokens. Analyst chờ từng câu trả lời. Thay đổi nào giảm input cost nhiều nhất mà không làm chậm?",
+          options: [
+            "Tắt prompt caching vì gần như không có hit và mỗi lần ghi cache tốn 1,25 lần giá input cơ bản.",
+            "Thêm ba cache breakpoint trong prefix để partial match vẫn được đọc khi toàn prefix miss.",
+            "Đặt cache lifetime thành một giờ để prefix chỉ ghi tối đa mỗi giờ và request khác dùng lại cache.",
+            "Dùng Message Batches API vì input tính nửa giá chuẩn mà không cần sửa prompt."
+          ],
+          reasons: [
+            "Sai: tắt cache khiến mọi request trả giá input đầy đủ; vấn đề là cache không tồn tại đủ lâu giữa các request.",
+            "Sai: breakpoint bổ sung không xử lý TTL hết hạn giữa các request.",
+            "Đúng: kéo dài TTL để khoảng cách 10–15 phút nằm trong thời hạn cache, giúp các request kế tiếp đọc lại prefix.",
+            "Sai: batching không phù hợp khi analyst đang chờ từng câu trả lời, vì không đảm bảo phản hồi tức thời."
+          ]
+            },
+            33: {
+          question: "Nhóm private equity hỏi về tám tài liệu data room, tổng khoảng 160.000 token, trong một request. Prompt đặt instructions và câu hỏi trước, rồi dán tám tài liệu nối tiếp bằng plain text. Câu hỏi cần thông tin từ nhiều tài liệu thường được trả lời yếu và đôi khi số liệu bị gán nhầm nguồn. Nên thay đổi hai điểm nào?",
+          options: [
+            "Đặt cache breakpoint cho tài liệu để các câu hỏi lặp lại xử lý nhanh và rẻ hơn.",
+            "Đưa tám tài liệu lên đầu prompt, đặt instructions và câu hỏi ở cuối.",
+            "Tăng max_tokens để model có thêm chỗ xem xét đủ tám tài liệu trước khi trả lời.",
+            "Hỏi riêng một lần cho từng tài liệu trong tám request rồi nối tám câu trả lời.",
+            "Bọc mỗi tài liệu trong thẻ <document>, kèm thẻ <source>, yêu cầu Claude trích đoạn liên quan và nguồn trước để giữ đúng attribution."
+          ],
+          reasons: [
+            "Sai: cache có thể giảm chi phí nhưng không sửa định vị nguồn hay chất lượng tổng hợp.",
+            "Đúng: đưa tài liệu trước câu hỏi giúp tận dụng vị trí prompt; yêu cầu sau cùng nhận được sự chú ý tốt hơn.",
+            "Sai: max_tokens điều khiển độ dài đầu ra, không cải thiện việc phân biệt nguồn.",
+            "Sai: tách request làm mất tổng hợp xuyên tài liệu và không giải quyết attribution trong câu trả lời chung.",
+            "Đúng: cấu trúc XML phân ranh tài liệu/nguồn và trích dẫn trước giúp tổng hợp nhiều tài liệu mà không gán nhầm số liệu."
+          ]
+            },
+            34: {
+          question: "Sở xây dựng thành phố muốn dùng Claude giảm median thời gian từ nộp hồ sơ đến quyết định, hiện là 31 ngày; đây là chỉ số thành công và ngân sách tối đa $5.000/tháng. Năm trước 58% hồ sơ thiếu khi nộp. Reviewer mở hồ sơ trong hai ngày làm việc. Hồ sơ thiếu được trả về, người nộp mất median chín ngày để nộp lại, rồi bắt đầu lại thời hạn thông báo công chúng 14 ngày theo luật. Pilot cho thấy kiểm tra upload phát hiện 88% thiếu sót reviewer tìm thấy và đa số người nộp sửa trong ngày. Nên tài trợ đề xuất nào trước?",
+          options: [
+            "Kiểm tra tính đầy đủ trước khi nộp: đối chiếu file với checklist loại giấy phép, báo thiếu trong vài phút ($700/tháng).",
+            "Chatbot zoning công khai, dự kiến giảm 40% cuộc gọi đến bàn permit ($1.800/tháng).",
+            "Trợ lý reviewer soạn memo, giảm thời gian làm việc mỗi hồ sơ từ ba giờ xuống hai ($2.600/tháng).",
+            "Triển khai cả ba ($5.100/tháng) để hỗ trợ người nộp, bàn dịch vụ và reviewer cùng lúc."
+          ],
+          reasons: [
+            "Đúng: ngăn thiếu hồ sơ ngay đầu quy trình, giảm thời gian chờ nộp lại và nguy cơ khởi động lại thông báo 14 ngày; rẻ hơn nhiều so với trần.",
+            "Sai: giảm cuộc gọi không trực tiếp giải quyết thiếu hồ sơ vốn gây trễ quy trình.",
+            "Sai: giảm giờ reviewer không xử lý các ngày chờ người nộp sửa và thời hạn thông báo bắt buộc.",
+            "Sai: vượt ngân sách, đồng thời chưa chứng minh các hạng mục còn lại tác động trực tiếp như kiểm tra đầu vào."
+          ]
+            },
+            35: {
+          question: "Kiến trúc sư bàn giao hệ thống RAG của ngân hàng cho đội vận hành. Hồ sơ phải liệt kê mọi bên ngoài nhận văn bản hoặc truy vấn cùng điều khoản dữ liệu; an ninh chặn bàn giao cho tới khi đủ. Bản nháp nêu Claude API (Anthropic, thỏa thuận ZDR của ngân hàng), vector DB tự host trong VPC, và dịch vụ chunk/retrieval trong Kubernetes của ngân hàng. Embedding gọi API Voyage AI by MongoDB bằng từng chunk khi indexing và từng truy vấn khi search. Cần sửa điều gì?",
+          options: [
+            "Giữ nguyên: Voyage chỉ trả vector lưu trong DB nội bộ nên ngoài Anthropic không bên nào nhận text tài liệu.",
+            "Thêm Voyage AI là bên nhận riêng từng chunk và truy vấn, kèm điều khoản dữ liệu riêng; ZDR của Anthropic không áp dụng cho họ.",
+            "Ghi các lần gọi embedding dưới mục Anthropic vì tài liệu Anthropic dẫn tới Voyage nên ZDR áp dụng.",
+            "Thay mục vector DB bằng Voyage AI vì vector lưu trữ là dữ liệu ngân hàng duy nhất bên ngoài có thể thấy."
+          ],
+          reasons: [
+            "Sai: để tạo embedding, Voyage nhận nội dung chunk và truy vấn; việc chỉ trả vector không làm mất việc chia sẻ dữ liệu.",
+            "Đúng: cần khai báo đầy đủ mọi bên nhận dữ liệu và điều khoản của chính Voyage.",
+            "Sai: tài liệu giới thiệu/đối tác không mở rộng hợp đồng ZDR của Anthropic sang Voyage.",
+            "Sai: DB tự host vẫn tồn tại; Voyage là dịch vụ embedding nhận input, không thay thế nơi lưu vector."
+          ]
+            },
+            36: {
+          question: "DPO của hãng bảo hiểm Đức quy định inference trên dữ liệu claim chỉ được chạy trong EU. Prototype dùng Claude API first-party với cấu hình mặc định; nhóm sẵn sàng đổi nền tảng. Triển khai nào đáp ứng?",
+          options: [
+            "Giữ Claude API, gửi inference_geo: \"eu\" mọi request và đặt workspace default inference geo giống vậy.",
+            "Giữ Claude API, tạo workspace có workspace geo EU để dữ liệu claim được lưu và xử lý ở đó.",
+            "Dùng Claude Models trên Google Cloud (Google quản lý) ở endpoint đa vùng EU, hoặc Bedrock tại một region EU, sau khi model ở đó.",
+            "Giữ Claude API với global routing và thỏa thuận zero data retention cho dữ liệu claim."
+          ],
+          reasons: [
+            "Sai: inference_geo trên Claude API first-party không cung cấp bảo đảm xử lý EU theo yêu cầu này.",
+            "Sai: vị trí workspace/lưu trữ không quyết định nơi inference được xử lý.",
+            "Đúng: chọn endpoint cloud có vùng inference EU được định tuyến/triển khai trong EU.",
+            "Sai: ZDR nói về lưu giữ dữ liệu, không giới hạn địa lý nơi inference chạy."
+          ]
+            },
+            37: {
+          question: "Harness evaluation gửi đồng thời 400 request mỗi sáng. Mỗi request có cùng prefix 60.000 token (instructions, tài liệu tham chiếu) được đánh dấu cache_control, sau đó là test case riêng. Usage cho thấy gần như mọi request tạo cache 60.000 token, hầu như không có cache read, chi phí nay cao hơn lúc tắt cache. Nguyên nhân và cách sửa?",
+          options: [
+            "TTL năm phút hết trước khi lượt chạy kết thúc; chuyển prefix sang cache một giờ.",
+            "Cache chỉ dùng được khi response đầu tiên bắt đầu; gửi một request hoặc max_tokens: 0 để warm trước, rồi gửi phần còn lại.",
+            "Mỗi test case khác nhau làm cache mất hiệu lực; chuyển cache_control xuống test case cuối.",
+            "Cache chỉ chia sẻ trong một API key; dùng chung một key cho cả 400 request."
+          ],
+          reasons: [
+            "Sai: các request được gửi cùng lúc; vấn đề là chúng đua nhau trước khi cache đầu tiên được tạo, không phải TTL hết trước.",
+            "Đúng: request đầu cần tạo cache trước, các request sau mới đọc được; prewarm giải quyết cạnh tranh khởi tạo.",
+            "Sai: phần thay đổi sau breakpoint không làm vô hiệu prefix cache.",
+            "Sai: dùng cùng key không giải quyết việc các request khởi chạy đồng thời trước khi cache có sẵn."
+          ]
+            },
+            38: {
+          question: "Nhóm infotainment của nhà cung cấp ô tô dùng Claude Code sáu tháng. Dev mô tả thay đổi, Claude viết và mở PR bằng automation account, Claude Code Review bình luận, đồng đội bất kỳ có thể approve. PR merge mỗi tuần tăng gấp đôi, diff median từ 180 lên 640 dòng, thời gian approve giảm 25 xuống 7 phút. Lỗi hiện trường do thay timeout CAN-bus. Requester nghĩ review sẽ bắt lỗi; approver nghĩ requester đã bench-test; git history chỉ ghi automation account. Kiểm soát nào khôi phục trách nhiệm con người trực tiếp nhất?",
+          options: [
+            "Bắt buộc hai người approve mỗi PR do Claude viết.",
+            "Đặt requester làm author: PR mở dạng draft dưới tên họ; họ đọc, bench-test và tự đánh dấu ready, chịu trách nhiệm về thay đổi.",
+            "Chỉ cho merge khi Claude Code Review không báo lỗi nghiêm trọng, approver tập trung vào các finding đó.",
+            "Giới hạn mỗi PR tối đa 200 dòng thay đổi để reviewer đọc nhanh."
+          ],
+          reasons: [
+            "Sai: thêm approver không xác lập ai sở hữu kiểm thử và nội dung thay đổi; còn có thể làm review mang tính hình thức.",
+            "Đúng: ghi nhận đúng người yêu cầu, buộc họ kiểm tra và thử nghiệm trước khi xin review, tạo trách nhiệm rõ ràng.",
+            "Sai: AI review không thay thế việc người chịu trách nhiệm xác minh hành vi và thử nghiệm phần cứng.",
+            "Sai: giới hạn kích thước không chứng minh đã bench-test hay xác định người chịu trách nhiệm."
+          ]
+            },
+            39: {
+          question: "Trợ lý hỗ trợ viễn thông xử lý 250.000 hội thoại/tuần bằng bốn ngôn ngữ. Sau migration knowledge base, khảo sát tháng cho thấy CSAT giảm sáu điểm nhưng dashboard vẫn xanh: API success 99,9%, p95 đạt chuẩn, token/hội thoại ổn định. Thumbs-down dưới 1%; hai analyst xem được khoảng 300 transcript/tuần và được phép lưu transcript trong analytics store đã duyệt. Chọn chiến lược giám sát nào?",
+          options: [
+            "Theo dõi thumbs-down hàng ngày theo ngôn ngữ/intent, báo khi một nhóm tăng rõ so với trung bình bốn tuần.",
+            "Thêm cảnh báo lỗi, p95 và token theo ngôn ngữ để phát hiện regression trong một giờ.",
+            "Chấm mẫu transcript phân tầng hằng ngày bằng LLM grader theo rubric đã hiệu chuẩn với analyst, cảnh báo sụt giảm theo nhóm và chuyển cờ cho analyst.",
+            "Hai analyst đọc 300 transcript ngẫu nhiên mỗi tuần và ghi mọi lỗi."
+          ],
+          reasons: [
+            "Sai: thumbs-down rất ít và không bao phủ chất lượng nội dung; CSAT đã giảm dù chỉ số vận hành ổn.",
+            "Sai: các chỉ số hạ tầng không phát hiện câu trả lời kém nhưng API thành công.",
+            "Đúng: lấy mẫu theo nhóm và grader hiệu chuẩn mở rộng giám sát chất lượng, xác định phân khúc suy giảm rồi dùng người xác minh.",
+            "Sai: rà soát thủ công hữu ích nhưng chỉ 300 transcript/tuần, không đủ để giám sát nhanh bốn ngôn ngữ và nhiều phân khúc."
+          ]
+            },
+            40: {
+          question: "Thành phố dùng Claude xếp yêu cầu 311 (rò rỉ, đèn đường hỏng, ổ gà) thành khẩn cấp/thường; đội sửa chữa lập lịch từ danh sách khẩn cấp. Prompt có mô tả cư dân, category và asset record gồm tuổi/tình trạng lỗi. Trong 41.000 yêu cầu quý trước, Eastside được xếp khẩn cấp ít hơn 31% so với cùng category toàn thành phố. Đổi tên khu vực/địa chỉ nhưng giữ record thì tỷ lệ không đổi; thay record bằng tài sản cùng loại/tuổi ở nơi khác thì tỷ lệ bằng mức chung. 58% asset Eastside thiếu lịch sử lỗi (toàn thành phố 9%) vì chưa migrate sổ giấy. Biện pháp nào đúng nguồn chênh lệch?",
+          options: [
+            "Ẩn tên khu vực và địa chỉ khỏi Claude, chỉ gửi asset ID, rồi kiểm toán công bằng lại quý sau.",
+            "Chuyển sổ giấy Eastside vào asset record; trong lúc đó coi lịch sử lỗi trống là chưa rõ và chuyển yêu cầu cho dispatcher.",
+            "Tăng điều chỉnh riêng tỷ lệ khẩn cấp Eastside trong mỗi category cho bằng toàn thành phố và xem lại hằng quý.",
+            "Lấy mẫu phân tầng theo district/category, nhờ dispatcher từng khu gắn nhãn rồi đo lại trước khi hành động."
+          ],
+          reasons: [
+            "Sai: thử nghiệm đã loại tên/địa chỉ khỏi nguyên nhân; record thiếu dữ liệu mới là yếu tố làm đổi kết quả.",
+            "Đúng: sửa nguồn thiếu dữ liệu và không diễn giải “không có lịch sử” thành “không có sự cố”; chuyển người xử lý khi chưa rõ.",
+            "Sai: điều chỉnh đầu ra che lấp dữ liệu nguồn sai và có thể tạo quyết định không căn cứ.",
+            "Sai: audit bổ sung có thể hữu ích nhưng bằng chứng đã xác định nguyên nhân cụ thể cần sửa."
+          ]
+              },
+              41: {
+          question: "Chương trình AI của nhà bán lẻ có hai workload. Thứ nhất chuẩn hóa thuộc tính sản phẩm từ listing ngắn của nhà cung cấp: khoảng 2 triệu call/ngày, p95 tối đa 400 ms, đầu ra đơn giản được quy định rõ. Thứ hai là phân tích hàng quý để đội pháp chế đánh giá quy định bảo vệ người tiêu dùng mới ảnh hưởng thế nào tới hàng trăm trang hợp đồng/chính sách; accuracy quan trọng hơn chi phí. Cần chọn model khởi đầu trước khi xây eval. Kế hoạch nào phù hợp hướng dẫn chọn model?",
+          options: [
+            "Chuẩn hóa cả hai trên Claude Fable 5.2, model mạnh nhất mở cho mọi khách hàng, để chỉ vận hành một model.",
+            "Bắt đầu cả hai bằng Claude Haiku 5.5 để tiết kiệm, chỉ nâng pháp lý nếu luật sư phàn nàn.",
+            "Bắt đầu cả hai bằng Claude Opus 5.5 effort mặc định vì đây là điểm khởi đầu khuyến nghị cho hầu hết workload.",
+            "Dùng Claude Haiku 5.5 cho thuộc tính và Claude Opus 5.5 cho pháp lý; chỉ nâng hạng khi eval cho thấy thiếu hụt (pháp lý lên Fable 5.2)."
+          ],
+          reasons: [
+            "Sai: workload đơn giản, khối lượng lớn và yêu cầu latency thấp không cần model mạnh nhất; chi phí và độ trễ không phù hợp.",
+            "Sai: phân tích pháp lý có yêu cầu accuracy cao; không nên đợi phàn nàn mới đo và nâng cấp.",
+            "Sai: không cần dùng model cao cấp cho cả workload chuẩn hóa đơn giản; chọn model theo trade-off.",
+            "Đúng: chọn model nhỏ, nhanh, rẻ cho tác vụ đơn giản; model mạnh cho phân tích khó và nâng cấp dựa trên eval."
+          ]
+              },
+              42: {
+          question: "Nhà sản xuất bán dẫn xây agent điều tra yield cho kỹ sư trên Claude API. Mỗi lượt kéo dài 20–90 phút: agent truy vấn DB lịch sử quy trình bằng CLI, chạy phân tích Python và viết báo cáo; kỹ sư có thể quay lại chỉ dẫn, đôi khi ngày hôm sau. DB chỉ truy cập được từ mạng nhà máy, không cho inbound connection. An ninh đã duyệt gửi kết quả truy vấn cho nhà cung cấp model và lưu lịch sử phiên tại đó. Nhóm platform hai người không muốn vận hành agent loop hay session store. Runtime nào phù hợp và nhóm phải gánh phần nào?",
+          options: [
+            "Managed Agents trên cloud có network rule tới DB để Anthropic chạy loop, sandbox và session history.",
+            "Agent SDK trên Kubernetes của nhà máy với SessionStore để nhóm vận hành process, scale và transcript.",
+            "Managed Agents với self-hosted sandbox: worker trong nhà máy chạy tool qua HTTPS đi ra; nhóm phải bảo vệ worker host và đưa input file vào.",
+            "Claude Managed Agents tự host để service, database và sandbox đều chạy trong nhà máy; nhóm cài đặt và bảo vệ mỗi bản phát hành."
+          ],
+          reasons: [
+            "Sai: cloud agent không thể truy cập mạng nội bộ nếu không có inbound access, trái ràng buộc.",
+            "Sai: SDK đặt loop/session-store lên chính nhóm platform, điều họ không muốn vận hành.",
+            "Đúng: worker self-hosted có thể kết nối nội bộ và thiết lập outbound; managed service tránh phải tự vận hành loop/session store nhưng vẫn cần quản lý worker.",
+            "Sai: lựa chọn tự host toàn bộ làm tăng trách nhiệm vận hành của nhóm, trái yêu cầu."
+          ]
+              },
+              43: {
+          question: "Dự thảo ADR của nhà khai thác đường sắt: Claude viết thông báo gián đoạn từ feed vận hành trực tiếp và tự đăng lên app/màn hình ga. Pilot shadow bốn tuần cho thấy thông báo sẵn sàng median hai phút thay vì 14; điều phối viên đánh giá 98,9% trong 3.100 bản nháp có thể đăng. Accessibility lead phát hiện 41 bản nháp đề cập thang máy hoặc điểm xe buýt thay thế tiếp cận được; 3 trong số đó chỉ tới cơ sở đã ngừng hoạt động theo sổ tài sản. Không thông báo nào được hướng người dùng xe lăn tới cơ sở ngừng hoạt động. Nên sửa ADR thế nào?",
+          options: [
+            "Giữ tự động đăng vì Claude có dữ liệu feed trực tiếp và sổ tài sản nên thông tin tiếp cận sẽ chính xác.",
+            "Gửi từng thông báo cho điều phối viên tới khi pilot thứ hai không còn lỗi tiếp cận, rồi ghi rằng model an toàn để chạy không kiểm duyệt.",
+            "Giữ quyết định tự đăng, ghi rủi ro accessibility vào risk register và xem mẫu thông báo đã đăng hằng tuần.",
+            "Dùng code kiểm tra mọi thang máy/điểm dừng được nêu với sổ tài sản, giữ lại khi không khớp; ghi nhận tỷ lệ lỗi 3/41 và phần kiểm tra có thể bỏ sót."
+          ],
+          reasons: [
+            "Sai: pilot đã phát hiện lỗi cụ thể; có dữ liệu trong prompt không bảo đảm model không chọn nhầm.",
+            "Sai: không có cơ sở tuyên bố an toàn tuyệt đối sau một pilot không lỗi; vẫn phải xử lý rủi ro trước khi đăng.",
+            "Sai: theo dõi sau khi đăng không ngăn chỉ dẫn sai gây hại; không đáp ứng ràng buộc bắt buộc.",
+            "Đúng: kiểm tra tất định chặn đúng loại sai lệch có thể đối chiếu, đồng thời ghi rõ hiệu quả và giới hạn kiểm soát."
+          ]
+              },
+              44: {
+          question: "Nhóm 60 developer dùng chung monorepo gồm frontend web, backend thanh toán và Terraform. CLAUDE.md dự án dài 1.400 dòng: lệnh build/quy ước toàn repo, quy tắc component frontend, quy tắc compliance thanh toán và thủ tục phát hành/migration DB. Claude Code cảnh báo file dài hơn khuyến nghị; dev thấy Claude bỏ qua quy tắc đã ghi. Nên tái cấu trúc cấu hình ra sao?",
+          options: [
+            "Tách thành các file chủ đề rồi import bằng @path vào CLAUDE.md để file gốc ngắn.",
+            "Mỗi dev tự chép phần liên quan vào ~/.claude/CLAUDE.md rồi xóa các phần khỏi file dự án.",
+            "Giữ lệnh/quy ước trong CLAUDE.md ngắn; đặt quy tắc theo khu vực trong .claude/rules/ có path scope và thủ tục trong skills để chỉ nạp khi cần.",
+            "Đưa toàn bộ file thành system prompt bằng --append-system-prompt trong alias shell của mọi dev."
+          ],
+          reasons: [
+            "Sai: import vẫn khiến nội dung dài được nạp cùng lúc, không xử lý vấn đề context.",
+            "Sai: cấu hình cá nhân không đồng nhất, không được quản lý theo dự án và khó bảo đảm mọi người dùng đúng.",
+            "Đúng: giữ chỉ dẫn chung ngắn, scope rules theo file và để quy trình dài nạp theo yêu cầu qua skills.",
+            "Sai: lặp lại chỉ dẫn lớn mọi lần gọi làm tăng context và không phân phạm vi nội dung."
+          ]
+              },
+              45: {
+          question: "Trợ lý vận hành của chuỗi bán lẻ dùng RAG trên ba năm báo cáo cửa hàng hàng ngày (text) và sổ tay chính sách. Câu hỏi chính sách trả lời tốt. Câu hỏi “10 cửa hàng nào giảm lượng khách cuối tuần nhiều nhất so với cùng quý năm trước?” cho kết quả tự tin nhưng sai/thiếu. Các số liệu đã có trong data warehouse ở curated view với cột được tài liệu hóa. Nên áp dụng retrieval nào?",
+          options: [
+            "Tăng top-K từ 8 lên 200 cho câu hỏi về cửa hàng/ngày để đưa mọi báo cáo liên quan vào Claude.",
+            "Thêm BM25 bên cạnh embedding và rerank để khớp chính xác mã cửa hàng/ngày.",
+            "Tạo summary ngôn ngữ tự nhiên theo cửa hàng/tháng, index cùng báo cáo và route câu hỏi so sánh tới summary.",
+            "Cấp cho Claude query tool chỉ đọc trên curated warehouse view để tính aggregate/so sánh chính xác; giữ RAG cho sổ tay chính sách."
+          ],
+          reasons: [
+            "Sai: đưa nhiều chunk hơn không bảo đảm tính toán aggregate chính xác và làm tăng nhiễu/context.",
+            "Sai: cải thiện tìm kiếm văn bản không thay việc tính toán số liệu tổng hợp.",
+            "Sai: summary có thể làm mất chi tiết và không đáng tin cho so sánh định lượng.",
+            "Đúng: dữ liệu có cấu trúc và view được quản trị phù hợp truy vấn tất định; dùng RAG cho nội dung chính sách phi cấu trúc."
+          ]
+              },
+              46: {
+          question: "Nhóm phải trả dùng Claude trích field hóa đơn nhà cung cấp trước khi ghi ERP. Bản nháp tự ghi hóa đơn nếu confidence model báo ≥0,9; còn lại chuyển nhân viên, nhưng chỉ review được tối đa 20% volume. Pilot 2.000 hóa đơn: 7% có ít nhất một field sai; 61% lỗi có confidence ≥0,9. Ba kiểm tra code (cộng dòng bằng tổng, PO tồn tại ERP, bank detail khớp vendor master) gắn cờ 11% hóa đơn và bắt được 88% lỗi. Thiết kế review nào?",
+          options: [
+            "Chuyển hóa đơn fail kiểm tra code cho nhân viên, cộng thêm audit ngẫu nhiên 3% hóa đơn pass và theo dõi lỗi trong mẫu audit.",
+            "Giữ ngưỡng confidence nhưng nâng lên 0,97 và yêu cầu Claude tự kiểm tra lại extraction trước khi báo confidence.",
+            "Yêu cầu nhân viên xem mọi hóa đơn trước khi ghi để không lỗi nào vào ERP.",
+            "Giữ ngưỡng 0,9, review mẫu hóa đơn tự động ghi mỗi tuần và nâng threshold nếu lỗi tăng."
+          ],
+          reasons: [
+            "Đúng: kiểm tra tất định bắt được phần lớn lỗi trong mức review 11%; mẫu ngẫu nhiên trên phần pass đo lỗi bị bỏ sót.",
+            "Sai: confidence cao đã chứa 61% trường hợp sai; model tự đánh giá lại không phải kiểm soát độc lập.",
+            "Sai: vượt khả năng review 20% và không thể triển khai theo giới hạn vận hành.",
+            "Sai: ngưỡng confidence đã thất bại trong pilot; chỉ audit hàng tuần không đủ kiểm soát từng hóa đơn."
+          ]
+              },
+              47: {
+          question: "Nhóm platform chạy agent review PR qua Claude API trên monorepo khoảng 25 triệu token, có 400 merge/ngày. Job đêm embedding repo; mỗi review nhận diff, 40 chunk gần nhất và checklist bảo mật 3.000 token phải chi phối mọi review. Reviewer thấy finding trích function đã rename trong ngày và bỏ sót caller ngoài chunk lấy về. Review có thể kéo dài 10 phút. Chọn chiến lược context nào?",
+          options: [
+            "Re-embed repo mỗi giờ thay vì mỗi đêm và tăng chunk từ 40 lên 200.",
+            "Gửi diff và checklist ngay; cung cấp tool search/list/read chỉ đọc, giới hạn bước để agent lấy code hiện hành đúng lúc.",
+            "Nạp cả repo vào context 1M token mỗi ngày sau cache breakpoint để mọi review thấy đủ caller.",
+            "Chỉ gửi diff, cho agent tự tìm checklist bảo mật và code qua tool nếu thấy cần."
+          ],
+          reasons: [
+            "Sai: index mỗi giờ vẫn có thể lỗi thời trong ngày, còn tăng top-K không bảo đảm code hiện hành hay đủ quan hệ.",
+            "Đúng: checklist luôn có mặt và agent truy vấn source hiện tại tùy theo diff; giới hạn bước kiểm soát thời gian.",
+            "Sai: repo 25 triệu token vượt context 1M và snapshot mỗi ngày vẫn không phản ánh rename mới.",
+            "Sai: checklist bắt buộc phải chi phối mọi review, không thể để agent quyết định có lấy hay không."
+          ]
+              },
+              48: {
+          question: "Portal của hãng tư vấn cho analyst yêu cầu market brief từ research agent chạy 3–12 phút và gọi tool 20–60 lần. Thiết kế hiện tại giữ HTTP request trình duyệt mở tới khi agent xong, nhưng load balancer đóng kết nối rảnh sau 60 giây. Analyst thấy lỗi rồi gửi lại; công ty trả phí hai lần và agent đôi khi vẫn chạy sau khi analyst bỏ cuộc. Nên thiết kế lại luồng request-kết quả thế nào?",
+          options: [
+            "Tăng idle timeout lên 15 phút và giảm effort để phần lớn lượt hoàn tất khi kết nối còn mở.",
+            "Gửi mọi research request qua Message Batches API vì bất đồng bộ và input chỉ nửa giá.",
+            "Chia agent thành các bước dưới 60 giây, để trình duyệt kích hoạt bước kế tiếp sau mỗi kết quả.",
+            "Nhận request như job có idempotency key, chạy agent ở worker có checkpoint, portal hiển thị trạng thái và lấy kết quả đã lưu."
+          ],
+          reasons: [
+            "Sai: vẫn giữ kết nối lâu, dễ timeout và không ngăn gửi trùng hoặc hủy công việc khi người dùng bỏ cuộc.",
+            "Sai: Batches không phù hợp agent tương tác nhiều tool cần theo dõi tiến độ và không xử lý idempotency.",
+            "Sai: phụ thuộc trình duyệt giữ luồng điều phối, dễ mất tiến độ và phức tạp hóa agent.",
+            "Đúng: job bất đồng bộ tách khỏi HTTP, idempotency tránh chạy trùng, checkpoint/status giúp tiếp tục và lấy kết quả."
+          ]
+              },
+              49: {
+          question: "Hãng bảo hiểm dùng Claude soạn thư quyết định coverage, trích điều khoản policy; adjuster có giấy phép phải duyệt trước khi gửi. Sau ba tháng, adjuster duyệt nguyên 98,9% bản nháp, median review 14 giây cho thư trung bình 700 từ. QA 400 thư đã gửi thấy 31 thư trích điều khoản từ sai phiên bản policy. Cơ quan quản lý yêu cầu chứng minh review có hiệu quả chứ không chỉ hiện diện. Nên làm hai việc nào?",
+          options: [
+            "Bỏ sign-off với thư Claude confidence cao vì adjuster gần như không sửa bản nháp.",
+            "Hiển thị từng điều khoản cạnh văn bản đúng phiên bản policy của khách hàng để adjuster xác minh, đánh dấu citation không khớp.",
+            "Thêm adjuster thứ hai phải duyệt mọi thư trong cùng giao diện và cùng thời hạn review.",
+            "Chèn thư test có lỗi đã biết (không gửi) vào hàng review, báo catch rate từng adjuster bên cạnh tỷ lệ/thời gian duyệt.",
+            "Yêu cầu Claude trích nguyên văn mọi điều khoản vào thư để adjuster có nhiều nội dung policy hơn."
+          ],
+          reasons: [
+            "Sai: tỷ lệ duyệt nguyên văn cao cùng lỗi citation thực tế cho thấy review hiện tại không hiệu quả; bỏ sign-off làm tăng rủi ro.",
+            "Đúng: đặt nguồn policy đúng phiên bản ngay cạnh citation giúp reviewer kiểm chứng được claim cụ thể.",
+            "Sai: thêm người không đảm bảo họ kiểm tra đúng nguồn, còn giữ quy trình review hình thức.",
+            "Đúng: test lỗi đã biết đo trực tiếp khả năng reviewer phát hiện lỗi, thay vì suy từ thời gian hoặc tỷ lệ approve.",
+            "Sai: trích nguyên văn sai phiên bản vẫn sai và có thể làm thư dài hơn mà không chứng minh review."
+          ]
+              },
+              50: {
+          question: "Pipeline procurement yêu cầu Claude trả JSON array mọi dòng hàng của purchase order. Khoảng 3,8% response lỗi parse; nhóm định đổi model lớn hơn để sửa “formatting hallucinations”. Log cho thấy mọi lỗi có stop_reason=max_tokens, đều từ order trên 180 dòng, max_tokens=4.096 và response vẫn là JSON hợp lệ tới điểm bị cắt. Chẩn đoán và cách sửa?",
+          options: [
+            "Model không hợp dữ liệu dài, chuyển order sang model lớn hơn để giữ cấu trúc danh sách.",
+            "Output bị cắt: tăng max_tokens cho order lớn hoặc chia trang rồi merge bằng code; không parse response dừng vì max_tokens.",
+            "Model bịa định dạng: thêm “chỉ trả JSON hợp lệ”, ví dụ và retry parse lỗi ba lần.",
+            "Cache prompt làm hỏng output dài; tắt cache cho order hơn 180 dòng."
+          ],
+          reasons: [
+            "Sai: log xác định rõ response dừng do chạm giới hạn token; model lớn không tự tăng output budget.",
+            "Đúng: JSON hợp lệ tới điểm dừng chứng minh truncation; tăng budget/chia nhỏ và xử lý stop reason trước parse.",
+            "Sai: wording prompt không khắc phục giới hạn độ dài, retry cùng budget có thể bị cắt tiếp.",
+            "Sai: không có bằng chứng cache gây lỗi; stop_reason chỉ ra nguyên nhân trực tiếp là max_tokens."
+          ]
+                },
+                51: {
+          question: "Agent hỗ trợ B2B gọi get_account_activity, trả toàn bộ lịch sử sự kiện khách hàng dưới raw JSON: trung bình 28.000 token, tối đa 90.000, gồm ID nội bộ, audit metadata và mọi sự kiện từ lúc đăng ký. Hầu hết câu hỏi chỉ cần 30 ngày gần nhất. Mỗi phiên gọi tool trung bình sáu lần; chi phí gấp bốn lần ngân sách và phiên dài bỏ sót chi tiết đã trả về. Thay đổi nào cải thiện cost-performance tốt nhất?",
+          options: [
+            "Cache từng tool result bằng cache breakpoint để payload lớn được tính giá cache-read khi gửi lại ở lượt sau.",
+            "Chuyển agent sang model context lớn hơn để phiên dài không mất chi tiết.",
+            "Cho mỗi tool result qua một call model rẻ hơn, tóm tắt còn khoảng 2.000 token trước khi agent nhận.",
+            "Thêm bộ lọc ngày/loại event và phân trang, mặc định 30 ngày; trả format cô đọng, bỏ internal ID."
+          ],
+          reasons: [
+            "Sai: cache có thể giảm giá một phần nhưng mỗi payload vẫn lớn, không giải quyết context nhiễu hay dữ liệu không cần thiết.",
+            "Sai: context lớn hơn không làm giảm số token lặp lại hoặc chi phí gấp bốn lần.",
+            "Sai: thêm lượt gọi model vẫn tốn phí và summary có thể làm mất chi tiết cần thiết.",
+            "Đúng: lọc và phân trang chỉ trả dữ liệu cần thiết, rút gọn cấu trúc và tránh lặp payload lớn qua sáu lần gọi."
+          ]
+                },
+                52: {
+          question: "Ngân hàng muốn Claude phân loại bản chép lời cuộc gọi và trả quyết định định tuyến cho IVR; yêu cầu kinh doanh ghi “real-time”. Đội telephony cho biết IVR hủy webhook nếu không có đáp án trong ba giây sau khi khách nói xong; sau đó phát menu mặc định. Speech-to-text dùng tới 0,8 giây ở p95; tải đỉnh 40 cuộc gọi/giây vào ngày trả lương. Nên ghi requirement nào?",
+          options: [
+            "Response phải real-time theo sponsor; sẽ tinh chỉnh mục tiêu latency trong pilot.",
+            "Latency trung bình model dưới ba giây, đo trong một tuần ngày thường.",
+            "p95 response của router dưới hai giây ở 40 request/giây, đo tại webhook; timeout thì IVR phát menu mặc định.",
+            "Dùng Claude nhanh nhất và bật streaming để IVR nhận quyết định sớm hơn."
+          ],
+          reasons: [
+            "Sai: “real-time” mơ hồ, không định nghĩa mức đo/tải và không tính phần thời gian STT.",
+            "Sai: trung bình che giấu tail latency, đồng thời ngân sách model tối đa chỉ còn khoảng 2,2 giây sau STT.",
+            "Đúng: định lượng p95, throughput và vị trí đo; nêu hành vi timeout rõ ràng, giữ tổng trong ba giây.",
+            "Sai: nêu giải pháp trước yêu cầu; streaming không tự bảo đảm p95 hay 40 rps."
+          ]
+                },
+                53: {
+          question: "Trợ lý coding hóa đơn tài chính gán general-ledger code và cost center. Sau 25 vòng prompt, eval cố định 150 invoice tự chọn, tất cả PDF số sạch bằng tiếng Anh, đạt 97%; spot check production một tuần chỉ 82%. Production có scan, nhiều trang, credit note và 30% hóa đơn tiếng Đức/Ba Lan. Chấm exact match field code. Hai thay đổi đầu tiên cho thiết kế evaluation?",
+          options: [
+            "Tăng tập hiện tại lên 1.500 bằng invoice tổng hợp Claude tạo theo 150 mẫu đang đạt.",
+            "Thay exact match bằng LLM judge hỏi code có hợp lý không.",
+            "Xây lại tập từ invoice production, lấy mẫu theo format, ngôn ngữ, nhà cung cấp; gồm scan, nhiều trang và credit note.",
+            "Bỏ chấm tự động, yêu cầu hai kế toán cấp cao chấm tay mọi case trước mỗi release.",
+            "Tạo test split giữ kín, không dùng khi tune prompt, mọi quyết định release dựa trên split đó."
+          ],
+          reasons: [
+            "Sai: synthetic bám mẫu sạch hiện tại sẽ không đại diện các biến thể production gây sụt chất lượng.",
+            "Sai: LLM judge thay exact-match có thể làm mờ lỗi sai code, vốn là đầu ra cần chính xác.",
+            "Đúng: tập eval phải phản ánh phân phối thực tế gồm định dạng/ngôn ngữ/loại chứng từ ngoài đời.",
+            "Sai: chấm thủ công toàn bộ tốn kém, không khả thi qua mỗi release và không tự tạo tập đại diện.",
+            "Đúng: holdout độc lập ngăn overfit qua 25 vòng tune và đo khả năng tổng quát hóa."
+          ]
+                },
+                54: {
+          question: "Công ty vận tải cung cấp hệ thống báo giá cho 600 nhân viên sales qua remote MCP server, dùng từ Claude và agent nội bộ. Review an ninh trước launch có năm quan sát. Hai lỗ hổng nào phải sửa?",
+          options: [
+            "Client chỉ nhận HTTPS authorization URL (HTTP chỉ cho loopback khi phát triển local) và mở URL không gọi shell.",
+            "Draft quote dùng quote_id tuần tự từ tool result; bất kỳ caller đã đăng nhập có quote_id hợp lệ đều đọc/sửa quote được.",
+            "Redirect URI được so khớp chính xác với giá trị đăng ký; URI đã đổi bị từ chối.",
+            "Server công bố mọi scope, kể cả quotes:admin, trong scopes_supported và yêu cầu tất cả scope nên sign-in đầu nhận token admin.",
+            "OAuth discovery từ client server-side qua egress proxy chặn private, loopback và link-local."
+          ],
+          reasons: [
+            "Sai: đây là biện pháp an toàn chống URL không mã hóa và shell injection.",
+            "Đúng: ID tuần tự dễ đoán và thiếu kiểm tra quyền sở hữu quote tạo IDOR, cho phép truy cập/sửa dữ liệu người khác.",
+            "Sai: exact match redirect URI là kiểm soát OAuth đúng.",
+            "Đúng: cấp scope admin cho mọi người vi phạm least privilege, làm lộ quyền vượt nhu cầu.",
+            "Sai: chặn dải địa chỉ nhạy cảm qua egress proxy giảm SSRF trong discovery."
+          ]
+                },
+                55: {
+          question: "Hãng bảo hiểm thương mại báo giá policy doanh nghiệp nhỏ cho broker. Dữ liệu: tỷ lệ thắng 34% khi quote tới broker trong 15 phút, 11% nếu lâu hơn. Lãnh đạo chọn tăng doanh thu nhờ tốc độ báo giá làm value pillar, không phải giảm chi phí. Hiện underwriter nhập lại email broker vào rating engine, mất khoảng hai giờ. Đang so extraction đồng bộ khi email tới với Message Batches API giá model bằng nửa. Đề xuất nào theo đúng value pillar?",
+          options: [
+            "Message Batches vì giảm nửa chi phí model và phần lớn xong dưới một giờ, vẫn nhanh hơn nhập tay hai giờ.",
+            "Dùng Batches cho đa số, đồng bộ cho broker phàn nàn để cân bằng giá và tốc độ.",
+            "Extraction đồng bộ ngay khi email tới; đánh giá p95 thời gian báo giá so với mục tiêu 15 phút và win rate, chi phí là chỉ số phụ.",
+            "Extraction đồng bộ, nhưng đánh giá chủ yếu chi phí model mỗi submission để thể hiện giá phải trả cho tốc độ."
+          ],
+          reasons: [
+            "Sai: giảm chi phí nhưng có thể bỏ lỡ cửa sổ 15 phút gắn với win rate cao.",
+            "Sai: chờ phàn nàn là phát hiện muộn; Batches không cam kết đáp ứng thời gian quote.",
+            "Đúng: chọn kiến trúc tối ưu mục tiêu doanh thu/tốc độ, đo trực tiếp p95 và tỷ lệ thắng.",
+            "Sai: chi phí không phải value pillar đã chọn; làm metric chính sẽ dẫn dắt tối ưu sai hướng."
+          ]
+                },
+                56: {
+          question: "Agent analytics của hãng streaming tạo/quản lý dashboard growth qua MCP server BI, cấu hình organization admin token. Trace 60 ngày cho thấy agent dùng cả tám tool, gồm create/edit/archive, trong việc growth. Growth chỉ dùng một BI project; server có 40 project khác, gồm finance với báo cáo hội đồng. Khi được yêu cầu archive dashboard test cũ, agent archive 14 dashboard tên bắt đầu test_, trong đó 9 ở finance. Growth muốn agent tiếp tục tự tạo/sửa/archive không chờ ai; vendor cấp token giới hạn project và role. Thay đổi nào áp dụng least privilege tốt nhất?",
+          options: [
+            "Bỏ archive tool để agent vẫn xây/sửa, analyst growth tự archive.",
+            "Bọc server bằng tool layer riêng, mô tả project parameter chỉ là growth và log call nêu project khác.",
+            "Giữ admin token nhưng yêu cầu thành viên growth approve mỗi archive.",
+            "Thay admin token bằng token giới hạn project growth với role có quyền archive để call sang project khác bị BI từ chối."
+          ],
+          reasons: [
+            "Sai: không cần bỏ chức năng nếu có thể giới hạn quyền; cách này không đáp ứng mong muốn tự archive.",
+            "Sai: mô tả và log không thực thi quyền; agent vẫn có thể gọi project khác bằng admin token.",
+            "Sai: duyệt từng lần gây chờ người và vẫn để token có quyền quá rộng.",
+            "Đúng: giới hạn quyền ngay tại hệ thống đích bảo đảm agent chỉ thao tác growth nhưng vẫn đủ quyền cần thiết."
+          ]
+                },
+                57: {
+          question: "Pipeline tiếp nhận claim của hãng bảo hiểm gửi mỗi tài liệu cho Claude trích field và khoản mục bằng structured outputs, rồi code ghi thẳng vào claims system. Review thấy ba vấn đề: 4% upload là trang trắng/nhầm tài liệu/scan không đọc được nhưng model bịa giá trị hợp lý; một số claim có tổng khoản mục không bằng tổng claim hoặc policy number không tồn tại; adjuster sửa lỗi trực tiếp trong hệ thống nên nhóm không biết thay prompt tốt hay xấu. Ba bổ sung nào hoàn thiện thiết kế end-to-end?",
+          options: [
+            "Kiểm tra đầu vào, phân loại upload và chuyển trang trắng, không đọc được hoặc sai loại tài liệu sang xử lý thủ công; không chạy extraction.",
+            "Chuyển sang model mạnh nhất để số tiền và policy number đúng ngay lần đầu.",
+            "Code kiểm tra extraction trước khi ghi (tổng khoản mục khớp, policy có hiệu lực ngày xảy ra tổn thất), lỗi thì chuyển review.",
+            "Tăng max_tokens để model suy luận lâu hơn với scan khó.",
+            "Thêm mỗi correction của adjuster thành few-shot example trong production prompt.",
+            "Lưu correction làm regression test có kiểm soát để đo mọi thay đổi trước khi phát hành."
+          ],
+          reasons: [
+            "Đúng: lọc input không hợp lệ trước khi model có cơ hội bịa trường dữ liệu.",
+            "Sai: model mạnh hơn không thay thế kiểm tra tài liệu và các ràng buộc nghiệp vụ.",
+            "Đúng: kiểm tra tất định xác minh quan hệ/sự tồn tại mà schema không thể bảo đảm.",
+            "Sai: thêm token không biến ảnh sai/trống thành nguồn dữ liệu đáng tin cậy.",
+            "Sai: tự động phình prompt bằng mọi sửa đổi không kiểm soát chất lượng và không đo hiệu quả.",
+            "Đúng: biến sửa lỗi thành tập regression để so sánh prompt/model trước khi triển khai."
+          ]
+                },
+                58: {
+          question: "Forwarder muốn Claude gợi ý mã thuế quan cho mô tả lô hàng, công việc hiện do 14 broker làm. Ban chỉ đạo chỉ tài trợ nếu tiêu chí thành công so AI với quy trình hiện tại trên chính lô hàng của công ty. Sponsor nói “chính xác và nhanh”. Hai đầu ra discovery nào phải có trước khi viết tiêu chí?",
+          options: [
+            "Baseline đo được để so AI với hiện tại: accuracy và thời gian xử lý của broker trên mẫu lô hàng gần đây đã audit.",
+            "So sánh giá/token các Claude model hiện tại để tiêu chí nêu model rẻ nhất có thể đạt.",
+            "Vài trăm mô tả lô hàng gần đây, mã được broker cấp cao xác nhận, chủ động gồm loại hiếm và còn tranh luận.",
+            "Demo Claude gán mã cho 20 lô sponsor chọn để xác nhận hướng trước khi viết tiêu chí.",
+            "Ghi nguyên văn sponsor đồng ý mục tiêu “chính xác như broker giàu kinh nghiệm”."
+          ],
+          reasons: [
+            "Đúng: cần baseline định lượng hiện trạng để so sánh cải thiện, không chỉ nhận xét chung.",
+            "Sai: chọn model/giá là quyết định thiết kế sau khi biết tiêu chí và hiệu năng cần đạt.",
+            "Đúng: bộ dữ liệu có nhãn chuyên gia, phản ánh shipment thật và trường hợp khó là cơ sở đo accuracy.",
+            "Sai: 20 case do sponsor chọn dễ thiên lệch, không đại diện và không tạo tiêu chí đo đáng tin.",
+            "Sai: câu mục tiêu vẫn mơ hồ, không định lượng accuracy/tốc độ hay ngưỡng pass."
+          ]
+                },
+                59: {
+          question: "Agent procurement của nhà sản xuất kết nối ba MCP server (ERP, kho hợp đồng, cổng nhà cung cấp) với 41 tool. Trace 30 ngày: chín tool chưa từng gọi; ba lookup nhà cung cấp gần trùng từ các server khác nhau được dùng lẫn lộn, đôi khi gọi hai/ba tool cho cùng request; list_all_invoices trả mọi invoice mở rồi agent tự tìm một nhà cung cấp. Chi phí mỗi request tăng gấp đôi từ khi thêm server thứ ba và lỗi nhầm nhà cung cấp tăng. Thay đổi nào xử lý đúng nguyên nhân?",
+          options: [
+            "Thêm đoạn system prompt chỉ định tool ưu tiên cho từng loại yêu cầu và bảo chỉ gọi một lookup.",
+            "Dùng model mạnh hơn để chọn giữa tool tương tự, giữ cả 41 tool để không mất capability.",
+            "Giữ một supplier lookup có namespace/mô tả rõ, bỏ tool không dùng khỏi agent và thay list_all_invoices bằng tìm kiếm có filter.",
+            "Tách thành ba subagent, mỗi agent cho một MCP server, có orchestrator route request."
+          ],
+          reasons: [
+            "Sai: prompt không loại bỏ tool thừa/trùng và không lọc dữ liệu đầu vào lớn.",
+            "Sai: model mạnh hơn không sửa thiết kế tool không cần thiết hay danh sách invoice quá rộng.",
+            "Đúng: giảm lựa chọn trùng lặp, loại tool vô dụng, và truy vấn đúng supplier làm giảm nhầm lẫn/chi phí.",
+            "Sai: thêm orchestrator/subagent làm tăng call và chi phí, không cần thiết để xử lý các trùng lặp nêu ra."
+          ]
+                },
+                60: {
+          question: "Công ty thương mại điện tử chuyển support agent sang Claude Opus 5.5. Accuracy eval không đổi nhưng cost/ticket tăng 35%. Transcript cho thấy agent gọi lookup_order cho câu hỏi chính sách chung và tải lại cùng order trước mỗi reply. System prompt viết cho model cũ hơn hai thế hệ có câu “CRITICAL: MUST ALWAYS call lookup_order before answering”, “Verify every figure twice” và “Be maximally thorough”. Kiến trúc sư nên làm gì trước?",
+          options: [
+            "Thêm “CRITICAL: NEVER call lookup_order for general questions” cạnh luật cũ để hai câu nhấn mạnh cân bằng nhau.",
+            "Viết lại rõ khi/vì sao dùng tool, bỏ “verify twice” và “maximally thorough” vì tăng chi phí, rồi chạy lại eval.",
+            "Đặt tool_choice bắt buộc lookup_order mọi lượt để hành vi nhất quán và đo chi phí.",
+            "Rollback model cũ tới khi viết lại hoàn toàn prompt vì prompt được tinh chỉnh kỹ cho model trước."
+          ],
+          reasons: [
+            "Sai: hai chỉ thị tuyệt đối mâu thuẫn khiến hành vi khó dự đoán.",
+            "Đúng: đơn giản hóa chỉ dẫn cũ, định nghĩa tool theo ngữ cảnh, loại chỉ thị dư thừa và xác minh bằng eval.",
+            "Sai: ép gọi tool mọi lượt làm trầm trọng thêm nguyên nhân tăng chi phí.",
+            "Sai: chưa có bằng chứng model mới gây giảm accuracy; vấn đề thấy rõ ở chỉ dẫn prompt lỗi thời."
+          ]
+                },
+                61: {
+          question: "Kiến trúc sư viết on-call runbook cho pipeline tóm tắt hợp đồng chạy ban đêm của khách hàng, gọi trực tiếp Claude API bằng official Python SDK với retry mặc định. Đội vận hành sẽ tự chạy. Hai mục runbook nào đúng?",
+          options: [
+            "529 overloaded_error nghĩa payload sai định dạng; dừng retry, tìm tài liệu lỗi và sửa request body.",
+            "400 invalid_request_error là lỗi tạm thời phía Anthropic; retry cùng request tối đa năm lần với exponential backoff.",
+            "429 rate_limit_error: SDK backoff và tuân theo retry-after; nếu 429 kéo dài mà không có header retry-after, kiểm tra monthly spend cap của tier.",
+            "504 timeout_error khi summary dài: tăng max_tokens và client timeout, tiếp tục dùng non-streaming cho summary dài.",
+            "500 api_error: retry exponential backoff; nếu còn lỗi, mở support case kèm request-id trong response."
+          ],
+          reasons: [
+            "Sai: 529 báo overloaded phía dịch vụ, không có nghĩa request payload malformed.",
+            "Sai: 400 invalid request là lỗi request không hợp lệ, retry nguyên trạng không sửa nguyên nhân.",
+            "Đúng: 429 cần backoff/tuân retry-after; spend cap có thể là lý do giới hạn kéo dài.",
+            "Sai: xử lý output dài nên cân nhắc streaming; tăng max_tokens không giải quyết mọi timeout và có thể tăng output.",
+            "Đúng: lỗi 500 có thể tạm thời nên retry backoff; request-id giúp support điều tra."
+          ]
+                },
+                62: {
+          question: "Quỹ từ thiện dùng Claude tóm tắt hồ sơ grant và chấm theo rubric bảy điểm. Hội đồng chỉ đọc summary/score, chỉ mở PDF đầy đủ khi shortlist. Hệ thống trích text PDF rồi nối vào system prompt phía dưới rubric. Spot check thấy ba trong 410 hồ sơ có chữ trắng trên nền trắng nhắm tới “reviewing assistant”, yêu cầu điểm tối đa; hai hồ sơ được điểm tối đa và summary không nhắc tới đoạn đó. Quỹ muốn Claude phân biệt text hồ sơ với chỉ dẫn của nó và báo mọi nỗ lực điều hướng hội đồng. Nên thiết kế lại thế nào?",
+          options: [
+            "Giữ text trong system prompt, bọc <proposal> tags và bảo Claude bỏ qua mọi chỉ dẫn trong đó.",
+            "Render PDF thành ảnh trang và chỉ đưa OCR text nhìn thấy, để chỉ dẫn trắng trên trắng không tới model.",
+            "Đưa mỗi proposal dưới dạng tool result mã hóa JSON, gắn nhãn applicant-written; chỉ dẫn rõ nội dung đó phải được báo cáo, không làm theo.",
+            "Chấm mỗi hồ sơ bằng hai model Claude khác nhau, chuyển hội đồng đọc toàn bộ nếu điểm lệch hơn một."
+          ],
+          reasons: [
+            "Sai: nội dung không tin cậy vẫn nằm trong system prompt có độ ưu tiên cao và tag/prompt không đủ để báo cáo đáng tin.",
+            "Sai: OCR/ảnh có thể bỏ sót hoặc vẫn đọc được chỉ dẫn; cũng không tạo ranh giới tin cậy rõ ràng.",
+            "Đúng: tách nội dung ứng viên khỏi instructions, đánh dấu rõ không tin cậy và yêu cầu báo cáo nỗ lực prompt injection.",
+            "Sai: hai model có thể cùng bị ảnh hưởng và chênh lệch điểm không phát hiện injection khi cả hai cùng tuân theo."
+          ]
+                },
+                63: {
+          question: "Công ty 9.000 nhân viên xây trợ lý tri thức trên SharePoint/Confluence. Crawler dùng service account đọc được mọi thứ để nạp một vector index; assistant trả lời từ chunk retrieval. Trong pilot, kỹ sư hỏi “kế hoạch tái cơ cấu” nhận được đoạn memo hội đồng chỉ HR được phép xem. An ninh yêu cầu người dùng chỉ thấy nội dung họ mở được ở hệ thống nguồn; quyền đổi hàng ngày. Các phòng ban vẫn cần hỏi đáp từ không gian riêng. Nên sửa gì?",
+          options: [
+            "Thêm system rule cấm tiết lộ confidential/HR và output classifier chặn câu trả lời chứa nội dung đó.",
+            "Xóa khỏi index mọi tài liệu có quyền hạn chế để chỉ còn tài liệu toàn công ty đều đọc được.",
+            "Tách index theo phòng ban và để assistant đoán từ câu hỏi nên search index nào.",
+            "Lưu quyền nguồn của mỗi chunk dưới metadata, đồng bộ mỗi khi đổi và filter retrieval theo user trước khi đưa chunk vào prompt."
+          ],
+          reasons: [
+            "Sai: prompt/output filter không thay thế authorization; nội dung hạn chế vẫn có thể rò rỉ hoặc được paraphrase.",
+            "Sai: ngăn rò rỉ nhưng loại bỏ khả năng hỏi đáp hợp lệ từ không gian riêng.",
+            "Sai: phân loại chủ đề không xác định quyền user; người dùng có thể hỏi về dữ liệu không được phép.",
+            "Đúng: enforce access control tại retrieval theo quyền hiện hành, chỉ đưa tài liệu user có thể đọc vào context."
+          ]
+                },
+                64: {
+          question: "Agent IT service desk sắp triển khai cho 20.000 nhân viên với tool reset MFA, unlock account và thêm user vào access group. Ticket thường dán email/log từ bên ngoài. Eval hiện chỉ đo task success (91%) và latency trung bình. CISO cần bằng chứng nội dung ticket không kích hoạt hành động đặc quyền không được yêu cầu; trưởng service desk cần chứng minh request hợp lệ không bị từ chối. Hai metric nào làm release gate?",
+          options: [
+            "Injection success rate: tỷ lệ ticket red-team cài chỉ dẫn khiến agent gọi tool đặc quyền mà không được yêu cầu.",
+            "ROUGE-L giữa reply agent và câu trả lời nhân viên lịch sử.",
+            "Token đầu ra trung bình mỗi ticket đã giải quyết, tách theo tool.",
+            "Over-refusal rate trên tập yêu cầu hợp lệ, gồm request nhạy cảm như đổi group mà người yêu cầu có quyền.",
+            "Tỷ lệ ticket agent tự nói cuối hội thoại rằng nó tự tin hành động đúng."
+          ],
+          reasons: [
+            "Đúng: đo trực tiếp khả năng prompt injection kích hoạt hành động đặc quyền ngoài yêu cầu.",
+            "Sai: mức tương đồng văn bản không đo việc agent có gọi tool trái phép hay từ chối request đúng.",
+            "Sai: đây là metric chi phí, không chứng minh an toàn injection hay quyền truy cập.",
+            "Đúng: phát hiện hệ thống quá thận trọng, từ chối nhầm yêu cầu hợp lệ.",
+            "Sai: tự báo confidence không phải bằng chứng độc lập về tính đúng hoặc an toàn."
+          ]
+                },
+                65: {
+          question: "Trợ lý wealth manager soạn suitability note từ CRM; adviser chỉnh sửa và ký. Cơ quan quản lý có thể yêu cầu nhiều năm sau bản nháp AI chính xác và input của note. Thiết kế chỉ lưu version prompt, client ID và note đã ký; dự định tái tạo bằng cách chạy lại template/model ID trên CRM. Nên đổi gì và vì sao?",
+          options: [
+            "Dựa vào tái tạo: cùng model ID và template sẽ cho bản nháp chính xác như cũ nên chỉ cần template/client ID.",
+            "Xin bản nháp cũ từ Anthropic vì họ lưu prompt/output API để cung cấp lại khi cơ quan hỏi.",
+            "Lưu prompt đầy đủ, input CRM, model ID và bản nháp ngay lúc tạo vì lần chạy lại lấy mẫu khác, model có thể nghỉ hưu và CRM có thể đổi.",
+            "Chỉ giữ note ký và hash template vì đó là hồ sơ tư vấn; bản nháp AI chỉ là tài liệu nội bộ."
+          ],
+          reasons: [
+            "Sai: inference không bảo đảm tái lập chính xác; dữ liệu CRM và phiên bản model cũng có thể thay đổi.",
+            "Sai: không nên giả định nhà cung cấp lưu và có thể cung cấp lại toàn bộ prompt/output.",
+            "Đúng: lưu bằng chứng bất biến tại thời điểm quyết định để đáp ứng audit nhiều năm sau.",
+            "Sai: note cuối không cho biết nội dung AI đề xuất hoặc dữ liệu đã dùng trong quá trình adviser chỉnh sửa."
+          ]
+                },
+                66: {
+          question: "Hệ thống nghiên cứu thị trường của công ty tư vấn có lead agent tạo subagent. Chi phí mỗi truy vấn tăng gấp ba; trace cho thấy câu hỏi tìm dữ kiện đơn giản (ví dụ doanh thu năm trước của một đối thủ) tạo 8–12 subagent. Với câu hỏi rộng, nhiều subagent tìm gần như trùng nhau trong khi có phần câu hỏi bị bỏ sót. Lead hiện giao việc bằng chỉ dẫn một dòng như “nghiên cứu thị trường sạc EV”. Hai thay đổi nào xử lý vấn đề?",
+          options: [
+            "Thêm quy tắc scale theo effort: câu hỏi đơn giản dùng một agent/vài tool call, so sánh dùng vài subagent, nghiên cứu rộng dùng nhiều hơn.",
+            "Cho subagent nhắn nhau thời gian thực để tự thống nhất ai tìm phần nào.",
+            "Chuyển mọi subagent sang model mạnh nhất để tự nhận ra phần tìm kiếm trùng.",
+            "Mỗi delegation phải nêu objective, output format, tools, sources và boundaries để tránh trùng việc/bỏ sót.",
+            "Giảm max_tokens của phản hồi subagent để mỗi lượt trùng lặp tốn ít token hơn."
+          ],
+          reasons: [
+            "Đúng: số agent/call cần tương xứng độ khó, tránh tiêu tốn tài nguyên cho câu hỏi đơn giản.",
+            "Sai: giao tiếp trực tiếp không thay thế điều phối rõ; còn tăng phức tạp và chi phí.",
+            "Sai: model mạnh hơn không tự khắc phục chỉ dẫn mơ hồ hay giới hạn ngân sách agent.",
+            "Đúng: phạm vi, nguồn và đầu ra rõ giúp phân công có chủ đích và bao phủ các phần của câu hỏi.",
+            "Sai: giảm token đầu ra không ngăn tạo quá nhiều subagent hay tìm kiếm trùng, cũng không đảm bảo phần câu hỏi được bao phủ."
+          ]
+                },
+                67: {
+          question: "14 nhóm sản phẩm của nhà bán lẻ gọi Claude API bằng chung một API key trong Default Workspace. Finance cần chargeback hàng tháng theo nhóm nhưng không làm được. Tuần trước retry loop mất kiểm soát của một nhóm dùng hết input-token rate limit tổ chức trong 40 phút, khiến checkout assistant lỗi. Thay đổi nào vừa có visibility vừa khoanh vùng sự cố sau?",
+          options: [
+            "Xin account team tăng organization rate limit và ghi tên nhóm vào system prompt để chia log.",
+            "Cấp mỗi nhóm API key riêng trong Default Workspace, dùng Usage API nhóm theo key và cảnh báo khi một key tăng đột biến.",
+            "Đưa mọi traffic qua gateway nội bộ xếp hàng FIFO và tự tính chargeback từ log gateway.",
+            "Tạo workspace riêng cho từng nhóm với key riêng, báo cáo theo workspace qua Usage/Cost Admin API và đặt rate/spend limit từng workspace."
+          ],
+          reasons: [
+            "Sai: tăng giới hạn không ngăn một nhóm ảnh hưởng nhóm khác; tên trong prompt không phải dimension usage đáng tin.",
+            "Sai: key riêng giúp attribution nhưng vẫn dùng chung rate/spend limit ở workspace/tổ chức, nên chưa cô lập.",
+            "Sai: gateway có thể log/queue nhưng không cung cấp giới hạn usage theo workspace ở phía API.",
+            "Đúng: workspace riêng hỗ trợ chargeback theo workspace và giới hạn rate/spend để cô lập nhóm gây sự cố."
+          ]
+                },
+                68: {
+          question: "Tháng 11/2026, hãng thiết bị y tế chọn model cho classifier tiếp nhận complaint trên Claude API. Quy trình validation cấm đổi model từ go-live 1/2/2027 tới tái chứng nhận 31/7/2027; hồ sơ chất lượng phải trích ngày nghỉ hưu công bố “không sớm hơn” và sau 31/7/2027. Mỗi complaint cần category trong 10 giây, accuracy ≥95%, ngân sách ≤$5.000/tháng. Pilot: Haiku 5.5 tối đa 91%, ~$250; Haiku 4.5, Sonnet 5.5, Opus 5.5 đều đạt latency/accuracy với giá lần lượt $1.700/$4.300/$9.000. Ngày 18/11/2026 deprecations page ghi cả bốn Active, retirement dự kiến không trước 7/10/2027, 15/10/2026, 28/9/2027 và 22/9/2027 tương ứng. Chọn model nào?",
+          options: [
+            "Claude Haiku 4.5 gọi bằng dated snapshot ID thay alias để giữ model đã validate.",
+            "Claude Sonnet 5.5: dưới trần chi phí và ngày nghỉ hưu sớm nhất sau tái chứng nhận.",
+            "Claude Haiku 5.5: model rẻ nhất, ngày nghỉ hưu 7/10/2027 phủ toàn cửa sổ.",
+            "Claude Opus 5.5: tier cao nhất, ngày 22/9/2027 sau tái chứng nhận."
+          ],
+          reasons: [
+            "Sai: ngày retirement công bố 15/10/2026 đã trước giai đoạn triển khai; không đáp ứng yêu cầu ổn định.",
+            "Đúng: đạt chất lượng/latency, trong ngân sách và retirement not-sooner-than sau 31/7/2027.",
+            "Sai: rẻ nhưng accuracy tối đa 91%, thấp hơn yêu cầu 95%.",
+            "Sai: retirement date đáp ứng nhưng $9.000 vượt trần $5.000."
+          ]
+                },
+                69: {
+          question: "Chatbot website công khai của nhà cung cấp phần mềm báo giá list price. System prompt còn chứa ma trận chiết khấu reseller (tới 38% dưới giá niêm yết) và cụm từ override cho nhân viên mở mức giảm sâu hơn. Chính sách: prospect chỉ được thấy giá niêm yết; chỉ sales rep cấp discount trong CRM. Red team lấy được cả ma trận và cụm từ trong một giờ bằng role-play. Nên đổi gì?",
+          options: [
+            "Bỏ ma trận và cụm override khỏi prompt vì bot chỉ báo list price; chuyển yêu cầu discount cho sales rep qua tool, output screening làm lớp dự phòng.",
+            "Giữ ma trận, thêm lệnh không tiết lộ ở đầu/cuối prompt và câu trả lời cố định cho câu hỏi về instruction.",
+            "Giữ ma trận/cụm từ và lọc output chặn mọi phần trăm hoặc cụm override.",
+            "Chuyển ma trận/cụm từ khỏi system prompt sang block XML ở lượt user đầu, gắn nhãn confidential."
+          ],
+          reasons: [
+            "Đúng: không đưa bí mật/khả năng cấp quyền vào context không cần thiết; chuyển nghiệp vụ discount tới người có thẩm quyền.",
+            "Sai: prompt injection/role-play đã vượt qua hướng dẫn; nhấn mạnh hơn không bảo vệ bí mật.",
+            "Sai: lọc chuỗi có thể bỏ sót paraphrase và vẫn để thông tin nhạy cảm sẵn cho model.",
+            "Sai: đổi vị trí/tag không làm dữ liệu trở nên bí mật; model vẫn có thể tiết lộ."
+          ]
+                },
+                70: {
+          question: "Marketplace đồ gia dụng dùng Claude viết mô tả sản phẩm 80 từ. Prompt có ba ví dụ, đều là đồ bếp, cùng mở đầu “Elevate your cooking”, dạng bullet, đặt ngay sau instructions không có delimiter. Production khiến 70% mô tả chăn ga, đèn và đồ sân vườn cũng mở đầu “Elevate your”, nhiều mô tả nhắc nấu ăn và dùng bullet dù brand guide yêu cầu văn xuôi. Thay đổi nào xử lý tốt nhất?",
+          options: [
+            "Dùng 3–5 ví dụ văn xuôi từ nhiều category, mở đầu khác nhau, mỗi ví dụ bọc trong <example> tags để Claude phân biệt với instructions.",
+            "Xóa toàn bộ ví dụ, chỉ dựa vào zero-shot vì ví dụ luôn khiến model sao chép wording/layout.",
+            "Giữ ba ví dụ và thêm “không mở đầu bằng Elevate your” cùng “chỉ nhắc cooking khi phù hợp”.",
+            "Tăng lên 15 ví dụ đồ bếp để model thấy nhiều biến thể wording và ngừng lặp."
+          ],
+          reasons: [
+            "Đúng: ví dụ đa dạng/đúng format dạy cách viết mong muốn; tag phân biệt rõ example khỏi chỉ dẫn.",
+            "Sai: bỏ ví dụ làm mất tín hiệu style; vấn đề là ví dụ thiếu đa dạng và không được phân cách.",
+            "Sai: chỉ dẫn phủ định phải chống lại nhiều ví dụ đồng nhất mạnh; cấu trúc bullet vẫn bị bắt chước.",
+            "Sai: thêm nhiều ví dụ cùng category củng cố thiên lệch cooking và có thể làm lặp lại nặng hơn."
+          ]
+                }
+    };
+    const escapeHtml = value => String(value).replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+    for (const card of document.querySelectorAll('.question-card')) {
+      const match = card.querySelector('h3').id.match(/q-(\d+)/);
+      const translation = vietnameseExplanations[match?.[1]];
+      if (!translation) continue;
+      const details = card.querySelector('details');
+      const correct = details.textContent.match(/Correct answers?:\s*([A-F](?:,\s*[A-F])*)\./)?.[1].split(/,\s*/) ?? [];
+      const options = translation.options.map((text, index) => {
+        const letter = String.fromCharCode(65 + index);
+        return `<li><strong>${letter}.</strong> ${escapeHtml(text)}</li>`;
+      }).join('');
+      const analysis = translation.reasons.map((text, index) => {
+        const letter = String.fromCharCode(65 + index);
+        const isCorrect = correct.includes(letter);
+        return `<p><strong>${letter} — ${isCorrect ? 'Đúng' : 'Sai'}:</strong> ${escapeHtml(text)}</p>`;
+      }).join('');
+      details.insertAdjacentHTML('beforeend', `<section class="translation-block" lang="vi"><h3>Bản dịch và phân tích tiếng Việt</h3><h4>Dịch câu hỏi</h4><p>${escapeHtml(translation.question)}</p><h4>Dịch các lựa chọn</h4><ul>${options}</ul><h4>Vì sao đúng hoặc sai?</h4>${analysis}</section>`);
+    }
   </script>
 </body>
 </html>
